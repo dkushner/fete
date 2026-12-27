@@ -1,4 +1,4 @@
-# fete
+# fete 🎉
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dkushner/fete/blob/master/LICENSE)
 [![Crates.io](https://img.shields.io/crates/v/fete.svg)](https://crates.io/crates/fete)
