@@ -21,7 +21,9 @@ pub(crate) struct Definition {
     pub exceptions: Vec<Exception>,
 }
 
-/// A span of open time. An end of midnight means the end of the day.
+/// A span of time within a day, used in [`Builder::hours`](crate::Builder::hours).
+///
+/// An end of midnight means the end of the day.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Hours {
     pub(crate) kind: Arc<str>,
@@ -31,6 +33,11 @@ pub struct Hours {
 }
 
 impl Hours {
+    /// Creates a span on the day it belongs to.
+    ///
+    /// `kind` is a label of your choice, such as `open` or `lessons`.
+    /// [`Builder::main_spans`](crate::Builder::main_spans) uses it to pick the spans
+    /// that count as open.
     pub fn new(kind: &str, start: Time, end: Time) -> Self {
         Self {
             kind: kind.into(),
@@ -52,16 +59,21 @@ impl Hours {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Opens {
+    /// The day the span belongs to.
     #[default]
     SameDay,
+    /// The day before, whether or not it is open.
     DayBefore,
-    /// Skips back over closed days.
+    /// The last open day, skipping back over closed days.
     PreviousOpenDay,
     /// The previous day of the weekly pattern. The span is dropped if that day
     /// was closed.
     PreviousWeekDay,
 }
 
+/// A change that repeats, such as a holiday or a weekly late opening.
+///
+/// [`On`] picks the dates and [`Effect`] says what happens on them.
 #[derive(Clone, Debug)]
 pub struct Rule {
     pub(crate) id: String,
@@ -75,6 +87,7 @@ pub struct Rule {
 }
 
 impl Rule {
+    /// Creates a rule. The id must be unique within the calendar.
     pub fn new(id: impl Into<String>, on: On, effect: Effect) -> Self {
         Self {
             id: id.into(),
@@ -88,12 +101,23 @@ impl Rule {
         }
     }
 
+    /// Sets the name that [`Day::reason`](crate::Day::reason) returns. The id is
+    /// used when there is none.
     pub fn name(mut self, name: impl Into<String>) -> Self {
         self.name = Some(name.into());
         self
     }
 
     /// Moves the rule when its date falls on `weekday`.
+    ///
+    /// ```
+    /// use fete::{Effect, Move, On, Rule};
+    /// use jiff::civil::Weekday::*;
+    ///
+    /// let new_year = Rule::new("new-year", On::yearly(1, 1), Effect::Closed)
+    ///     .observe(Saturday, Move::NextOpen)
+    ///     .observe(Sunday, Move::NextOpen);
+    /// ```
     pub fn observe(mut self, weekday: Weekday, to: Move) -> Self {
         self.observe.insert(weekday.to_monday_zero_offset(), to);
         self
@@ -111,56 +135,90 @@ impl Rule {
         self
     }
 
+    /// Skips the rule in these years, checked before any move.
     pub fn except_years(mut self, years: impl IntoIterator<Item = i16>) -> Self {
         self.except_years = years.into_iter().collect();
         self
     }
 }
 
+/// Where [`Rule::observe`] moves a rule.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Move {
+    /// Moves by a number of days. Negative numbers move earlier.
     Days(i16),
+    /// Moves to the first open day on or after the date.
     NextOpen,
+    /// Moves to the last open day on or before the date.
     PreviousOpen,
 }
 
+/// The church calendar used to find Easter.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Easter {
+    /// Easter in the Gregorian calendar.
     Western,
+    /// Easter in the Julian calendar, given as a Gregorian date.
     Orthodox,
 }
 
+/// The dates a [`Rule`] applies to.
 #[derive(Clone)]
 #[non_exhaustive]
 pub enum On {
+    /// The same date every year.
     Yearly {
+        /// The month, from 1 to 12.
         month: i8,
+        /// The day of the month.
         day: i8,
     },
+    /// A weekday counted within a month.
     NthWeekday {
+        /// From 1 to 5, or from -1 to -5 to count from the end.
         nth: i8,
+        /// The weekday to count.
         weekday: Weekday,
+        /// The month, from 1 to 12.
         month: i8,
     },
+    /// Every week on one weekday.
     Weekly(Weekday),
+    /// Listed dates.
     Dates(Vec<Date>),
+    /// A number of days from Easter Sunday.
     Easter {
+        /// Which Easter to count from.
         kind: Easter,
+        /// Days after Easter Sunday, or before it when negative.
         days: i16,
     },
+    /// A number of days from another rule.
     Relative {
+        /// The id of an earlier rule.
         rule: String,
+        /// Days after that rule, or before it when negative.
         days: i16,
     },
+    /// Dates worked out by a function that receives the year.
     Custom(Arc<dyn Fn(i16) -> Vec<Date> + Send + Sync>),
 }
 
 impl On {
+    /// The same date every year.
     pub fn yearly(month: i8, day: i8) -> Self {
         Self::Yearly { month, day }
     }
 
-    /// A negative `nth` counts from the end of the month.
+    /// A weekday counted within a month. A negative `nth` counts from the end.
+    ///
+    /// ```
+    /// use fete::On;
+    /// use jiff::civil::Weekday::*;
+    ///
+    /// let first_monday_of_may = On::nth(1, Monday, 5);
+    /// let last_monday_of_may = On::nth(-1, Monday, 5);
+    /// ```
     pub fn nth(nth: i8, weekday: Weekday, month: i8) -> Self {
         Self::NthWeekday {
             nth,
@@ -169,6 +227,7 @@ impl On {
         }
     }
 
+    /// Every week on `weekday`.
     pub fn weekly(weekday: Weekday) -> Self {
         Self::Weekly(weekday)
     }
@@ -178,6 +237,7 @@ impl On {
         Self::Dates(dates.into_iter().collect())
     }
 
+    /// Counts from Easter Sunday. Good Friday is `On::easter(Easter::Western, -2)`.
     pub fn easter(kind: Easter, days: i16) -> Self {
         Self::Easter { kind, days }
     }
@@ -190,7 +250,15 @@ impl On {
         }
     }
 
-    /// `dates` receives a year and returns that year's dates.
+    /// For dates that need their own calculation. `dates` receives a year and
+    /// returns that year's dates.
+    ///
+    /// ```
+    /// use fete::On;
+    /// use jiff::civil::date;
+    ///
+    /// let election_day = On::custom(|year| (year % 4 == 0).then(|| date(year, 11, 5)));
+    /// ```
     pub fn custom<F, I>(dates: F) -> Self
     where
         F: Fn(i16) -> I + Send + Sync + 'static,
@@ -218,9 +286,11 @@ impl fmt::Debug for On {
     }
 }
 
+/// What a rule or exception does to a day.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Effect {
+    /// Closes the day.
     Closed,
     /// Opens the day with the named hours, even if it was closed.
     Open(String),
@@ -228,7 +298,9 @@ pub enum Effect {
     Hours(String),
     /// Cuts a gap out of an open day.
     Interrupt {
+        /// When the gap starts.
         start: Time,
+        /// When the gap ends.
         end: Time,
     },
     /// Marks a date for relative rules to use.
@@ -236,14 +308,19 @@ pub enum Effect {
 }
 
 impl Effect {
+    /// Opens the day with the named hours, even if it was closed.
+    ///
+    /// A rule cannot open a day that another rule closes, but an exception can.
     pub fn open(hours: impl Into<String>) -> Self {
         Self::Open(hours.into())
     }
 
+    /// Uses the named hours if the day is open.
     pub fn hours(hours: impl Into<String>) -> Self {
         Self::Hours(hours.into())
     }
 
+    /// Cuts the time from `start` to `end` out of an open day.
     pub fn interrupt(start: Time, end: Time) -> Self {
         Self::Interrupt { start, end }
     }

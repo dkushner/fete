@@ -19,6 +19,7 @@ pub struct Span {
 }
 
 impl Span {
+    /// Creates a span. A [`Calendar`](crate::Calendar) does this for you.
     pub fn new(
         kind: impl Into<Arc<str>>,
         start: ZonedDateTime,
@@ -33,27 +34,33 @@ impl Span {
         }
     }
 
+    /// The label given to [`Hours::new`](crate::Hours::new).
     pub fn kind(&self) -> &str {
         &self.kind
     }
 
+    /// When the span starts.
     pub fn start(&self) -> &ZonedDateTime {
         &self.start
     }
 
+    /// When the span ends. This moment is not part of the span.
     pub fn end(&self) -> &ZonedDateTime {
         &self.end
     }
 
+    /// Whether the span counts as open.
     pub fn is_main(&self) -> bool {
         self.is_main
     }
 
+    /// Whether `at` falls within the span.
     pub fn contains(&self, at: Timestamp) -> bool {
         self.start.timestamp() <= at && at < self.end.timestamp()
     }
 }
 
+/// The hours of one date, and the reason for them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Day {
     date: Date,
@@ -71,29 +78,40 @@ impl Day {
         }
     }
 
+    /// The date these hours belong to.
     pub fn date(&self) -> Date {
         self.date
     }
 
+    /// Every span of the day in order, including those that do not count as open.
     pub fn spans(&self) -> &[Span] {
         &self.spans
     }
 
+    /// The spans that count as open, in order.
     pub fn main_spans(&self) -> impl DoubleEndedIterator<Item = &Span> {
         self.spans.iter().filter(|span| span.is_main)
     }
 
+    /// Whether the day has any main spans.
     pub fn is_open(&self) -> bool {
         self.main_spans().next().is_some()
     }
 
-    /// The rule or exception that set this day's hours, if any.
+    /// The name of the rule or exception that set this day's hours, if any.
+    ///
+    /// A rule without a name gives its id.
     pub fn reason(&self) -> Option<&str> {
         self.reason.as_deref()
     }
 }
 
+/// Something that knows the hours of each day.
+///
+/// [`Calendar`](crate::Calendar) implements this. Implement it for your own type to
+/// get every method of [`ScheduleExt`].
 pub trait Schedule {
+    /// The time zone used to work out which date a moment falls on.
     fn time_zone(&self) -> &TimeZone;
 
     /// The first and last dates that `day` can answer.
@@ -105,12 +123,18 @@ pub trait Schedule {
     fn day(&self, date: Date) -> Result<Day, LookupError>;
 }
 
-/// Queries available on every `Schedule`.
+/// Queries available on every [`Schedule`].
+///
+/// Only main spans count as open. See
+/// [`Builder::main_spans`](crate::Builder::main_spans).
 pub trait ScheduleExt: Schedule {
+    /// Whether `date` has any open time.
     fn is_open_on(&self, date: Date) -> Result<bool, LookupError> {
         Ok(self.day(date)?.is_open())
     }
 
+    /// Whether `at` falls within open time.
+    ///
     /// On the last covered day, time that belongs to a later day counts as closed.
     fn is_open_at(&self, at: Timestamp) -> Result<bool, LookupError> {
         let today = local_date(self, at);
@@ -124,15 +148,19 @@ pub trait ScheduleExt: Schedule {
         }
     }
 
+    /// The first open day after `after`, which is not itself included.
     fn next_open_day(&self, after: Date) -> Result<Date, LookupError> {
         find_open_day(self, after, 1)
     }
 
+    /// The last open day before `before`, which is not itself included.
     fn previous_open_day(&self, before: Date) -> Result<Date, LookupError> {
         find_open_day(self, before, -1)
     }
 
     /// The next time a closed period ends.
+    ///
+    /// During open time this is the opening after the current one.
     fn next_open(&self, after: Timestamp) -> Result<ZonedDateTime, LookupError> {
         let today = local_date(self, after);
         let mut previous_end = today
@@ -153,6 +181,8 @@ pub trait ScheduleExt: Schedule {
     }
 
     /// The next time an open period ends.
+    ///
+    /// During closed time this is the end of the next open period.
     fn next_close(&self, after: Timestamp) -> Result<ZonedDateTime, LookupError> {
         let today = local_date(self, after);
         let mut close: Option<ZonedDateTime> = None;
@@ -177,11 +207,33 @@ pub trait ScheduleExt: Schedule {
             .ok_or(LookupError::NotFound)
     }
 
+    /// The open days in `range`, which can be read from either end.
+    ///
+    /// A range without a start or end uses the calendar's coverage.
+    ///
+    /// ```
+    /// use fete::{Calendar, Hours, ScheduleExt};
+    /// use jiff::civil::{Weekday::*, date, time};
+    ///
+    /// let market = Calendar::builder("farmers-market", "America/Denver")
+    ///     .week([Wednesday, Saturday])
+    ///     .hours("default", [Hours::new("open", time(8, 0, 0, 0), time(12, 0, 0, 0))])
+    ///     .build()?;
+    ///
+    /// let june = date(2026, 6, 1)..=date(2026, 6, 30);
+    /// assert_eq!(market.open_days(june.clone())?.count(), 8);
+    ///
+    /// let last = market.open_days(june)?.next_back().unwrap();
+    /// assert_eq!(last.date(), date(2026, 6, 27));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     fn open_days(&self, range: impl RangeBounds<Date>) -> Result<Days<'_, Self>, LookupError> {
         Days::new(self, range)
     }
 
     /// Cuts the main spans in `range` into slots of `length`.
+    ///
+    /// The last slot of a span can be shorter. [`Slots::whole_only`] drops it.
     fn slots(
         &self,
         range: impl RangeBounds<Date>,
@@ -210,6 +262,7 @@ fn find_open_day<S: Schedule + ?Sized>(
     Err(LookupError::NotFound)
 }
 
+/// Iterator over open days, returned by [`ScheduleExt::open_days`].
 #[derive(Debug)]
 pub struct Days<'a, S: ?Sized> {
     schedule: &'a S,

@@ -22,6 +22,9 @@ use crate::{
 const OVERLAP_CHECK_YEARS: i32 = 28;
 
 /// A calendar built in code or loaded from YAML. Clones share their data.
+///
+/// Query it with the methods of [`Schedule`] and
+/// [`ScheduleExt`](crate::ScheduleExt).
 #[derive(Clone)]
 pub struct Calendar {
     inner: Arc<Inner>,
@@ -35,17 +38,45 @@ struct Inner {
 }
 
 impl Calendar {
+    /// Starts a calendar with an id of your choice and an IANA time zone name such
+    /// as `Europe/Paris`.
     pub fn builder(id: impl Into<String>, time_zone: impl Into<String>) -> Builder {
         Builder::new(id.into(), time_zone.into())
     }
 
     #[cfg(feature = "yaml")]
+    #[doc = include_str!("yaml.md")]
     pub fn from_yaml(yaml: &str) -> Result<Self, DefinitionError> {
         Self::from_yaml_with(yaml, |_| None)
     }
 
     /// Loads a calendar whose `extends` key names another one. `find` receives
     /// that name.
+    ///
+    /// See [`from_yaml`](Self::from_yaml) for the format.
+    ///
+    /// ```
+    /// use fete::{Calendar, Hours, ScheduleExt};
+    /// use jiff::civil::{Weekday::*, date, time};
+    ///
+    /// let library = Calendar::builder("library", "America/Chicago")
+    ///     .week([Monday, Tuesday, Wednesday])
+    ///     .hours("default", [Hours::new("open", time(10, 0, 0, 0), time(18, 0, 0, 0))])
+    ///     .build()?;
+    ///
+    /// let yaml = "
+    /// fete: 1
+    /// extends: library
+    /// id: library.hillside
+    /// week:
+    ///   - open: [sat]
+    /// ";
+    /// let hillside = Calendar::from_yaml_with(yaml, |id| {
+    ///     (id == library.id()).then(|| library.clone())
+    /// })?;
+    /// assert!(hillside.is_open_on(date(2026, 6, 6))?);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[cfg(feature = "yaml")]
     pub fn from_yaml_with(
         yaml: &str,
@@ -57,6 +88,23 @@ impl Calendar {
 
     /// Starts a calendar that keeps whatever it does not set itself. New rules
     /// and exceptions are added after the ones from this calendar.
+    ///
+    /// ```
+    /// use fete::{Calendar, Effect, Hours, On, Rule, ScheduleExt};
+    /// use jiff::civil::{Weekday::*, date, time};
+    ///
+    /// let office = Calendar::builder("office", "Africa/Nairobi")
+    ///     .week([Monday, Tuesday, Wednesday, Thursday, Friday])
+    ///     .hours("default", [Hours::new("open", time(8, 0, 0, 0), time(17, 0, 0, 0))])
+    ///     .rule(Rule::new("new-year", On::yearly(1, 1), Effect::Closed))
+    ///     .rule(Rule::new("founders-day", On::yearly(3, 10), Effect::Closed))
+    ///     .build()?;
+    ///
+    /// let help_desk = office.extend("help-desk").remove_rule("founders-day").build()?;
+    /// assert!(help_desk.is_open_on(date(2026, 3, 10))?);
+    /// assert!(!help_desk.is_open_on(date(2026, 1, 1))?);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     pub fn extend(&self, id: impl Into<String>) -> Builder {
         Builder::extending(id.into(), self.inner.definition.clone())
     }
@@ -83,15 +131,18 @@ impl Calendar {
         })
     }
 
+    /// The id given when the calendar was defined.
     pub fn id(&self) -> &str {
         &self.inner.definition.id
     }
 
+    /// The display name, or the id if there is none.
     pub fn name(&self) -> &str {
         let definition = &self.inner.definition;
         definition.name.as_ref().unwrap_or(&definition.id)
     }
 
+    /// Other names for the calendar.
     pub fn aliases(&self) -> &[String] {
         &self.inner.definition.aliases
     }

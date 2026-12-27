@@ -2,6 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dkushner/fete/blob/master/LICENSE)
 [![Crates.io](https://img.shields.io/crates/v/fete.svg)](https://crates.io/crates/fete)
+[![Docs.rs](https://img.shields.io/docsrs/fete.svg)](https://docs.rs/fete)
 [![Downloads](https://img.shields.io/crates/d/fete.svg)](https://crates.io/crates/fete)
 
 Fete lets you define complex schedules and ask questions about them. You describe a weekly
@@ -10,6 +11,8 @@ which days are open, during which hours, and why.
 
 It suits businesses, schools, stock exchanges and anything else that
 keeps a schedule. Calendars can be written directly in Rust or loaded from YAML.
+
+The [documentation](https://docs.rs/fete) explains the main ideas and covers every type.
 
 ## Install
 
@@ -165,7 +168,9 @@ assert_eq!(starts, [
 ### YAML
 
 Turn on the `yaml` feature to keep a calendar in a file. Put quotes around
-times.
+times. The docs for
+[`from_yaml`](https://docs.rs/fete/latest/fete/struct.Calendar.html#method.from_yaml) list
+every key.
 
 ```sh
 cargo add fete --features yaml
