@@ -6,7 +6,7 @@ use crate::{
     Effect, Move, On, Rule, definition::Definition, easter::easter_sunday, period::in_force,
 };
 
-const MOVE_LIMIT: usize = 366;
+pub(crate) const MOVE_LIMIT: usize = 366;
 
 /// Rule indexes that decide one day.
 #[derive(Clone, Debug, Default)]
@@ -87,6 +87,13 @@ fn in_year(on: &On, year: i16) -> Vec<Date> {
                         .collect()
                 })
                 .unwrap_or_default();
+        }
+        On::Dates(dates) => {
+            return dates
+                .iter()
+                .copied()
+                .filter(|date| date.year() == year)
+                .collect();
         }
         On::Custom(dates) => return dates(year),
         On::Relative { .. } => None,

@@ -6,17 +6,20 @@ use std::{
 
 use jiff::{
     ToSpan, ZonedDateTime,
-    civil::{Date, Time},
+    civil::{Date, DateTime, Time, date},
     tz::TimeZone,
 };
 
 use crate::{
-    Builder, Day, DefinitionError, Effect, Hours, LookupError, Schedule, Span,
+    Builder, Day, DefinitionError, Effect, LookupError, Opens, Schedule, Span,
     definition::Definition,
     period::in_force,
-    resolve::{Decision, Year, resolve_year, week_is_open},
-    validate::validate,
+    resolve::{Decision, MOVE_LIMIT, Year, resolve_year, week_is_open},
+    validate::{may_overlap, validate},
 };
+
+/// Weekdays and leap years repeat after this long.
+const OVERLAP_CHECK_YEARS: i32 = 28;
 
 /// A calendar built in code or loaded from YAML. Clones share their data.
 #[derive(Clone)]
@@ -38,7 +41,24 @@ impl Calendar {
 
     #[cfg(feature = "yaml")]
     pub fn from_yaml(yaml: &str) -> Result<Self, DefinitionError> {
-        Self::from_definition(crate::yaml::parse(yaml)?)
+        Self::from_yaml_with(yaml, |_| None)
+    }
+
+    /// Loads a calendar whose `extends` key names another one. `find` receives
+    /// that name.
+    #[cfg(feature = "yaml")]
+    pub fn from_yaml_with(
+        yaml: &str,
+        find: impl FnOnce(&str) -> Option<Self>,
+    ) -> Result<Self, DefinitionError> {
+        let find = |id: &str| find(id).map(|parent| parent.inner.definition.clone());
+        Self::from_definition(crate::yaml::parse(yaml, find)?)
+    }
+
+    /// Starts a calendar that keeps whatever it does not set itself. New rules
+    /// and exceptions are added after the ones from this calendar.
+    pub fn extend(&self, id: impl Into<String>) -> Builder {
+        Builder::extending(id.into(), self.inner.definition.clone())
     }
 
     pub(crate) fn from_definition(definition: Definition) -> Result<Self, DefinitionError> {
@@ -51,13 +71,15 @@ impl Calendar {
                 exceptions.entry(date).or_default().push(index);
             }
         }
+        let inner = Inner {
+            definition,
+            time_zone,
+            exceptions,
+            years: RwLock::default(),
+        };
+        inner.check_overlaps()?;
         Ok(Self {
-            inner: Arc::new(Inner {
-                definition,
-                time_zone,
-                exceptions,
-                years: RwLock::default(),
-            }),
+            inner: Arc::new(inner),
         })
     }
 
@@ -98,8 +120,7 @@ impl Schedule for Calendar {
         if !covers.contains(date) {
             return Err(self.inner.out_of_range(date));
         }
-        let year = self.inner.year(date.year());
-        self.inner.day(date, year.get(&date))
+        self.inner.day(date)
     }
 }
 
@@ -129,21 +150,65 @@ impl Inner {
         })
     }
 
-    fn day(&self, date: Date, decision: Option<&Decision>) -> Result<Day, LookupError> {
-        let mut outcome = Outcome {
-            hours: week_is_open(&self.definition, date).then_some("default"),
-            interruptions: Vec::new(),
-            reason: None,
-        };
-        if let Some(decision) = decision {
-            self.apply_rules(decision, &mut outcome);
-        }
-        self.apply_exceptions(date, &mut outcome);
+    fn day(&self, date: Date) -> Result<Day, LookupError> {
+        let outcome = self.outcome(date);
         let spans = match outcome.hours {
             Some(hours) => self.spans(date, hours, &outcome.interruptions)?,
             None => Vec::new(),
         };
         Ok(Day::new(date, spans, outcome.reason.map(Into::into)))
+    }
+
+    fn check_overlaps(&self) -> Result<(), DefinitionError> {
+        if !may_overlap(&self.definition) {
+            return Ok(());
+        }
+        let covers = self.definition.covers;
+        let first = covers.first.unwrap_or(date(2000, 1, 1));
+        let last = first
+            .saturating_add(OVERLAP_CHECK_YEARS.years())
+            .min(covers.last.unwrap_or(Date::MAX));
+        let mut previous: Option<Day> = None;
+        for date in first.series(1.day()).take_while(|date| *date <= last) {
+            let Ok(day) = self.day(date) else { break };
+            let Some(opens) = day.spans().first().map(Span::start) else {
+                continue;
+            };
+            let closes = previous.as_ref().and_then(|day| day.spans().last());
+            if closes.is_some_and(|span| span.end() > opens) {
+                return Err(DefinitionError::new(format!(
+                    "hours for {date} overlap the open day before it"
+                )));
+            }
+            previous = Some(day);
+        }
+        Ok(())
+    }
+
+    fn outcome(&self, date: Date) -> Outcome<'_> {
+        let mut outcome = Outcome {
+            hours: week_is_open(&self.definition, date).then_some("default"),
+            interruptions: Vec::new(),
+            reason: None,
+        };
+        if let Some(decision) = self.year(date.year()).get(&date) {
+            self.apply_rules(decision, &mut outcome);
+        }
+        self.apply_exceptions(date, &mut outcome);
+        outcome
+    }
+
+    fn opening_date(&self, date: Date, opens: Opens) -> Option<Date> {
+        let is_open = |date: &Date| self.outcome(*date).hours.is_some();
+        let mut earlier = date.series(-1.day()).skip(1).take(MOVE_LIMIT);
+        match opens {
+            Opens::SameDay => Some(date),
+            Opens::DayBefore => earlier.next(),
+            Opens::PreviousOpenDay => earlier.find(is_open),
+            Opens::PreviousWeekDay => earlier
+                .find(|date| week_is_open(&self.definition, *date))
+                .filter(is_open),
+        }
     }
 
     fn apply_rules<'a>(&'a self, decision: &Decision, outcome: &mut Outcome<'a>) {
@@ -175,40 +240,34 @@ impl Inner {
         interruptions: &[(Time, Time)],
     ) -> Result<Vec<Span>, LookupError> {
         let hours = in_force(&self.definition.hours[hours], date).map_or(&[][..], Vec::as_slice);
-        let mut hours = hours.to_vec();
-        for &(start, end) in interruptions {
-            hours = hours
-                .iter()
-                .flat_map(|span| without(span, start, end))
-                .collect();
-        }
+        let gaps: Vec<_> = interruptions
+            .iter()
+            .map(|&(start, end)| clock_span(date, start, end))
+            .collect::<Option<_>>()
+            .ok_or_else(|| self.out_of_range(date))?;
         let main = &self.definition.main_spans;
         let mut spans = Vec::with_capacity(hours.len());
         for hours in hours {
+            let Some(opening_date) = self.opening_date(date, hours.opens) else {
+                continue;
+            };
             let is_main = main.is_empty() || main.iter().any(|kind| **kind == *hours.kind);
-            let start = self.instant(date, hours.start)?;
-            let end = self.end_instant(date, hours.end)?;
-            if start < end {
-                spans.push(Span::new(hours.kind, start, end, is_main));
+            let open = clock_span(opening_date, hours.start, hours.end)
+                .ok_or_else(|| self.out_of_range(date))?;
+            for (start, end) in gaps.iter().fold(vec![open], without) {
+                let start = self.instant(date, start)?;
+                let end = self.instant(date, end)?;
+                if start < end {
+                    spans.push(Span::new(hours.kind.clone(), start, end, is_main));
+                }
             }
         }
         Ok(spans)
     }
 
-    fn instant(&self, date: Date, time: Time) -> Result<ZonedDateTime, LookupError> {
-        date.to_datetime(time)
-            .to_zoned_datetime(self.time_zone.clone())
+    fn instant(&self, date: Date, at: DateTime) -> Result<ZonedDateTime, LookupError> {
+        at.to_zoned_datetime(self.time_zone.clone())
             .map_err(|_| self.out_of_range(date))
-    }
-
-    fn end_instant(&self, date: Date, end: Time) -> Result<ZonedDateTime, LookupError> {
-        if end != Time::midnight() {
-            return self.instant(date, end);
-        }
-        let next = date
-            .checked_add(1.day())
-            .map_err(|_| self.out_of_range(date))?;
-        self.instant(next, end)
     }
 
     fn out_of_range(&self, date: Date) -> LookupError {
@@ -241,23 +300,22 @@ impl<'a> Outcome<'a> {
     }
 }
 
-fn without(span: &Hours, start: Time, end: Time) -> Vec<Hours> {
-    let before = (span.start < start).then(|| Hours {
-        end: earliest_end(span.end, start),
-        ..span.clone()
-    });
-    let resumes = end != Time::midnight() && (span.end == Time::midnight() || end < span.end);
-    let after = resumes.then(|| Hours {
-        start: span.start.max(end),
-        ..span.clone()
-    });
-    before.into_iter().chain(after).collect()
+type ClockSpan = (DateTime, DateTime);
+
+/// An end at or before the start falls on the next day.
+fn clock_span(date: Date, start: Time, end: Time) -> Option<ClockSpan> {
+    let last = if end <= start {
+        date.tomorrow().ok()?
+    } else {
+        date
+    };
+    Some((date.to_datetime(start), last.to_datetime(end)))
 }
 
-fn earliest_end(left: Time, right: Time) -> Time {
-    if left == Time::midnight() {
-        right
-    } else {
-        left.min(right)
-    }
+fn without(spans: Vec<ClockSpan>, gap: &ClockSpan) -> Vec<ClockSpan> {
+    spans
+        .into_iter()
+        .flat_map(|(start, end)| [(start, end.min(gap.0)), (start.max(gap.1), end)])
+        .filter(|(start, end)| start < end)
+        .collect()
 }

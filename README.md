@@ -28,8 +28,11 @@ cargo add jiff
 This shop closes for lunch, keeps shorter hours on Saturday and takes two
 holidays. When Christmas falls on a Sunday, it closes on the next open day.
 
+Its bakery extends the shop's calendar, so it keeps the same week and holidays. Baking
+for each day starts at 22:00 the night before.
+
 ```rust
-use fete::{Calendar, Effect, Hours, Move, On, Rule, ScheduleExt};
+use fete::{Calendar, Effect, Hours, Move, On, Opens, Rule, ScheduleExt};
 use jiff::civil::{Weekday::*, date, time};
 
 let shop = Calendar::builder("corner-shop", "Europe/Dublin")
@@ -55,13 +58,31 @@ let reopens = shop.next_open(lunchtime.timestamp()).unwrap();
 assert_eq!(reopens.time(), time(14, 0, 0, 0));
 
 assert_eq!(shop.next_open_day(date(2026, 12, 24)).unwrap(), date(2026, 12, 26));
+
+let bakery = shop
+    .extend("corner-shop-bakery")
+    .remove_rule("saturday")
+    .hours("default", [
+        Hours::new("baking", time(22, 0, 0, 0), time(4, 0, 0, 0)).opens(Opens::DayBefore),
+    ])
+    .build()
+    .unwrap();
+
+let sunday_night = date(2026, 6, 7).at(23, 0, 0, 0).in_tz("Europe/Dublin").unwrap();
+assert!(bakery.is_open_at(sunday_night.timestamp()).unwrap());
+assert!(!bakery.is_open_on(date(2026, 12, 25)).unwrap());
 ```
+
+`Opens::PreviousOpenDay` starts on the last open day instead, so Monday's baking would
+start on Saturday night. `Opens::PreviousWeekDay` does the same but skips the night when
+that day was a holiday.
 
 ### School Hours
 
 A school year has a first and last day, early finishes and long breaks. Each
 kind of time gets its own name, and `main_spans` picks the ones that count as
-open. Here the after-school club is listed but does not count.
+open. Here the after-school club is listed but does not count. Parent evenings follow no
+pattern, so `On::dates` lists them.
 
 ```rust
 use fete::{Calendar, Effect, Hours, On, Rule, Schedule, ScheduleExt};
@@ -81,6 +102,11 @@ let school = Calendar::builder("hillside-school", "America/Denver")
         Hours::new("lessons", time(8, 30, 0, 0), time(13, 0, 0, 0)),
     ])
     .rule(Rule::new("wednesday", On::weekly(Wednesday), Effect::hours("early-finish")))
+    .rule(Rule::new(
+        "parent-evening",
+        On::dates([date(2026, 10, 15), date(2027, 3, 11)]),
+        Effect::hours("early-finish"),
+    ))
     .rule(Rule::new("labor-day", On::nth(1, Monday, 9), Effect::Closed))
     .rule(Rule::new("thanksgiving", On::nth(4, Thursday, 11), Effect::Closed))
     .rule(Rule::new("day-after", On::relative("thanksgiving", 1), Effect::Closed))
@@ -92,6 +118,9 @@ let school = Calendar::builder("hillside-school", "America/Denver")
 let snow_day = school.day(date(2027, 1, 13)).unwrap();
 assert!(!snow_day.is_open());
 assert_eq!(snow_day.reason(), Some("Snow day"));
+
+let parent_evening = school.day(date(2026, 10, 15)).unwrap();
+assert_eq!(parent_evening.main_spans().next().unwrap().end().time(), time(13, 0, 0, 0));
 
 let december = school.open_days(date(2026, 12, 1)..date(2027, 1, 1)).unwrap();
 assert_eq!(december.count(), 14);
@@ -159,6 +188,7 @@ hours:
 
 rules:
   - { id: late-thursday, date: { weekday: thu }, effect: { hours: late } }
+  - { id: book-fair, date: { dates: [2026-04-21, 2026-10-06] }, effect: { hours: late } }
   - { id: thanksgiving, date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
 
 exceptions:
@@ -168,6 +198,32 @@ exceptions:
 
 ```rust,ignore
 let library = Calendar::from_yaml(&std::fs::read_to_string("library.yaml")?)?;
+```
+
+Another file can extend this one. This branch has no late Thursdays and is cleaned
+overnight. `opens` also takes `previous_open_day` and `previous_week_day`.
+
+```yaml
+fete: 1
+extends: example.library
+id: example.library.hillside
+name: Hillside Library
+main_spans: [open]
+remove: [late-thursday]
+
+hours:
+  default:
+    - spans:
+        - { kind: cleaning, opens: day_before, start: "22:00", end: "02:00" }
+        - { kind: open, start: "10:00", end: "18:00" }
+```
+
+`from_yaml_with` asks you for the calendar named in `extends`.
+
+```rust,ignore
+let hillside = Calendar::from_yaml_with(&std::fs::read_to_string("hillside.yaml")?, |id| {
+    (id == library.id()).then(|| library.clone())
+})?;
 ```
 
 ## How a Day Is Decided

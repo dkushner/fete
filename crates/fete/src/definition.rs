@@ -2,7 +2,10 @@ use std::{collections::BTreeMap, fmt, sync::Arc};
 
 use jiff::civil::{Date, Time, Weekday};
 
-use crate::period::{Dated, Period};
+use crate::{
+    DefinitionError,
+    period::{Dated, Period},
+};
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Definition {
@@ -22,6 +25,7 @@ pub(crate) struct Definition {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Hours {
     pub(crate) kind: Arc<str>,
+    pub(crate) opens: Opens,
     pub(crate) start: Time,
     pub(crate) end: Time,
 }
@@ -30,10 +34,32 @@ impl Hours {
     pub fn new(kind: &str, start: Time, end: Time) -> Self {
         Self {
             kind: kind.into(),
+            opens: Opens::SameDay,
             start,
             end,
         }
     }
+
+    /// Starts the span on an earlier day. It then ends the next time the clock
+    /// reads `end`, which may be after midnight.
+    pub fn opens(mut self, opens: Opens) -> Self {
+        self.opens = opens;
+        self
+    }
+}
+
+/// The day a span starts on, relative to the day it belongs to.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum Opens {
+    #[default]
+    SameDay,
+    DayBefore,
+    /// Skips back over closed days.
+    PreviousOpenDay,
+    /// The previous day of the weekly pattern. The span is dropped if that day
+    /// was closed.
+    PreviousWeekDay,
 }
 
 #[derive(Clone, Debug)]
@@ -117,6 +143,7 @@ pub enum On {
         month: i8,
     },
     Weekly(Weekday),
+    Dates(Vec<Date>),
     Easter {
         kind: Easter,
         days: i16,
@@ -144,6 +171,11 @@ impl On {
 
     pub fn weekly(weekday: Weekday) -> Self {
         Self::Weekly(weekday)
+    }
+
+    /// For dates that follow no fixed pattern.
+    pub fn dates(dates: impl IntoIterator<Item = Date>) -> Self {
+        Self::Dates(dates.into_iter().collect())
     }
 
     pub fn easter(kind: Easter, days: i16) -> Self {
@@ -178,6 +210,7 @@ impl fmt::Debug for On {
                 month,
             } => write!(f, "NthWeekday({nth}, {weekday:?}, {month})"),
             Self::Weekly(weekday) => write!(f, "Weekly({weekday:?})"),
+            Self::Dates(dates) => write!(f, "Dates({dates:?})"),
             Self::Easter { kind, days } => write!(f, "Easter({kind:?}, {days})"),
             Self::Relative { rule, days } => write!(f, "Relative({rule:?}, {days})"),
             Self::Custom(_) => f.write_str("Custom"),
@@ -221,4 +254,50 @@ pub(crate) struct Exception {
     pub dates: Vec<Date>,
     pub name: Option<String>,
     pub effect: Effect,
+}
+
+impl Definition {
+    pub fn has_rule(&self, id: &str) -> bool {
+        self.rules.iter().any(|rule| rule.id == id)
+    }
+
+    /// Fills in whatever this definition leaves out.
+    pub fn inherit(
+        mut self,
+        parent: &Self,
+        removed_rules: &[String],
+    ) -> Result<Self, DefinitionError> {
+        for id in removed_rules {
+            if !parent.has_rule(id) {
+                return Err(DefinitionError::new(format!(
+                    "rule `{id}` cannot be removed because `{}` does not have it",
+                    parent.id
+                )));
+            }
+        }
+        if self.time_zone.is_empty() {
+            self.time_zone.clone_from(&parent.time_zone);
+        }
+        if self.covers == Period::default() {
+            self.covers = parent.covers;
+        }
+        if self.main_spans.is_empty() {
+            self.main_spans.clone_from(&parent.main_spans);
+        }
+        if self.week.is_empty() {
+            self.week.clone_from(&parent.week);
+        }
+        for (name, periods) in &parent.hours {
+            self.hours
+                .entry(name.clone())
+                .or_insert_with(|| periods.clone());
+        }
+        let kept = parent
+            .rules
+            .iter()
+            .filter(|rule| !removed_rules.contains(&rule.id));
+        self.rules = kept.cloned().chain(self.rules).collect();
+        self.exceptions = [parent.exceptions.clone(), self.exceptions].concat();
+        Ok(self)
+    }
 }

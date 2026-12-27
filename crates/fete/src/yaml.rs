@@ -4,17 +4,32 @@ use jiff::civil::{Date, Time, Weekday};
 use serde::{Deserialize, Deserializer, de::Error};
 
 use crate::{
-    DefinitionError, Easter, Effect, Hours, Move, On, Rule,
+    DefinitionError, Easter, Effect, Hours, Move, On, Opens, Rule,
     definition::{Definition, Exception},
     period::{Dated, Period},
 };
 
 const FORMAT_VERSION: u32 = 1;
 
-pub(crate) fn parse(yaml: &str) -> Result<Definition, DefinitionError> {
-    let file: File =
+pub(crate) fn parse(
+    yaml: &str,
+    find: impl FnOnce(&str) -> Option<Definition>,
+) -> Result<Definition, DefinitionError> {
+    let mut file: File =
         yaml_serde::from_str(yaml).map_err(|error| DefinitionError::new(error.to_string()))?;
-    file.try_into()
+    let extends = file.extends.take();
+    let removed_rules = std::mem::take(&mut file.remove);
+    let definition: Definition = file.try_into()?;
+    match extends {
+        Some(id) => {
+            let parent = find(&id).ok_or_else(|| {
+                DefinitionError::new(format!("extends `{id}`, which was not found"))
+            })?;
+            definition.inherit(&parent, &removed_rules)
+        }
+        None if removed_rules.is_empty() => Ok(definition),
+        None => Err(DefinitionError::new("`remove` needs `extends`")),
+    }
 }
 
 #[derive(Deserialize)]
@@ -23,14 +38,20 @@ struct File {
     fete: u32,
     id: String,
     name: Option<String>,
+    extends: Option<String>,
+    #[serde(default)]
+    remove: Vec<String>,
     #[serde(default)]
     aliases: Vec<String>,
+    #[serde(default)]
     time_zone: String,
     #[serde(default)]
     covers: DateRange,
     #[serde(default)]
     main_spans: Vec<String>,
+    #[serde(default)]
     week: Vec<Week>,
+    #[serde(default)]
     hours: BTreeMap<String, Vec<HoursPeriod>>,
     #[serde(default)]
     rules: Vec<RuleEntry>,
@@ -65,8 +86,20 @@ struct HoursPeriod {
 #[serde(deny_unknown_fields)]
 struct SpanEntry {
     kind: String,
+    #[serde(default)]
+    opens: OpensEntry,
     start: ClockTime,
     end: ClockTime,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum OpensEntry {
+    #[default]
+    SameDay,
+    DayBefore,
+    PreviousOpenDay,
+    PreviousWeekDay,
 }
 
 #[derive(Deserialize)]
@@ -89,6 +122,7 @@ struct Occurrence {
     day: Option<i8>,
     weekday: Option<DayName>,
     nth: Option<i8>,
+    dates: Option<Vec<Date>>,
     easter: Option<EasterEntry>,
     rule: Option<String>,
     days: Option<i16>,
@@ -265,7 +299,9 @@ impl From<HoursPeriod> for Dated<Vec<Hours>> {
             value: entry
                 .spans
                 .into_iter()
-                .map(|span| Hours::new(&span.kind, span.start.0, span.end.0))
+                .map(|span| {
+                    Hours::new(&span.kind, span.start.0, span.end.0).opens(span.opens.into())
+                })
                 .collect(),
         }
     }
@@ -296,6 +332,7 @@ impl Occurrence {
                 day: Some(day),
                 weekday: None,
                 nth: None,
+                dates: None,
                 easter: None,
                 rule: None,
                 days: None,
@@ -305,6 +342,7 @@ impl Occurrence {
                 weekday: Some(weekday),
                 nth: Some(nth),
                 day: None,
+                dates: None,
                 easter: None,
                 rule: None,
                 days: None,
@@ -314,11 +352,13 @@ impl Occurrence {
                 month: None,
                 day: None,
                 nth: None,
+                dates: None,
                 easter: None,
                 rule: None,
                 days: None,
             } => Ok(On::weekly(weekday.into())),
             Self {
+                dates: None,
                 easter: Some(kind),
                 days,
                 month: None,
@@ -334,8 +374,19 @@ impl Occurrence {
                 day: None,
                 weekday: None,
                 nth: None,
+                dates: None,
                 easter: None,
             } => Ok(On::relative(rule, days)),
+            Self {
+                dates: Some(dates),
+                month: None,
+                day: None,
+                weekday: None,
+                nth: None,
+                easter: None,
+                rule: None,
+                days: None,
+            } => Ok(On::dates(dates)),
             _ => Err(DefinitionError::new(format!(
                 "rule `{id}` has an unknown combination of `date` keys"
             ))),
@@ -362,6 +413,17 @@ impl From<ExceptionDates> for Vec<Date> {
                 .series(jiff::Span::new().days(1))
                 .take_while(|date| *date <= through)
                 .collect(),
+        }
+    }
+}
+
+impl From<OpensEntry> for Opens {
+    fn from(entry: OpensEntry) -> Self {
+        match entry {
+            OpensEntry::SameDay => Self::SameDay,
+            OpensEntry::DayBefore => Self::DayBefore,
+            OpensEntry::PreviousOpenDay => Self::PreviousOpenDay,
+            OpensEntry::PreviousWeekDay => Self::PreviousWeekDay,
         }
     }
 }

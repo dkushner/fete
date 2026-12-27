@@ -99,7 +99,9 @@ pub trait Schedule {
     /// The first and last dates that `day` can answer.
     fn covers(&self) -> (Option<Date>, Option<Date>);
 
-    /// Must succeed for every date within `covers`.
+    /// Must succeed for every date within `covers`. Spans may start on an
+    /// earlier date, but not before the previous open day began, and must end by
+    /// midnight at the end of `date`.
     fn day(&self, date: Date) -> Result<Day, LookupError>;
 }
 
@@ -109,9 +111,17 @@ pub trait ScheduleExt: Schedule {
         Ok(self.day(date)?.is_open())
     }
 
+    /// On the last covered day, time that belongs to a later day counts as closed.
     fn is_open_at(&self, at: Timestamp) -> Result<bool, LookupError> {
-        let day = self.day(local_date(self, at))?;
-        Ok(day.main_spans().any(|span| span.contains(at)))
+        let today = local_date(self, at);
+        let is_open = |day: Day| day.main_spans().any(|span| span.contains(at));
+        if is_open(self.day(today)?) {
+            return Ok(true);
+        }
+        match self.next_open_day(today) {
+            Ok(next) => Ok(is_open(self.day(next)?)),
+            Err(_) => Ok(false),
+        }
     }
 
     fn next_open_day(&self, after: Date) -> Result<Date, LookupError> {
@@ -144,19 +154,27 @@ pub trait ScheduleExt: Schedule {
 
     /// The next time an open period ends.
     fn next_close(&self, after: Timestamp) -> Result<ZonedDateTime, LookupError> {
-        let mut pending: Option<ZonedDateTime> = None;
-        for date in local_date(self, after).series(1.day()).take(SEARCH_DAYS) {
-            for span in self.day(date)?.main_spans() {
-                if let Some(end) = pending.take_if(|end| *end != span.start) {
-                    return Ok(end);
+        let today = local_date(self, after);
+        let mut close: Option<ZonedDateTime> = None;
+        let mut last = today;
+        for date in today.series(1.day()).take(SEARCH_DAYS) {
+            let day = match self.day(date) {
+                Ok(day) => day,
+                Err(error) => {
+                    return close.filter(|end| end.date() < date).ok_or(error);
                 }
-                pending = (span.end.timestamp() > after).then(|| span.end.clone());
+            };
+            for span in day.main_spans() {
+                if close.as_ref().is_some_and(|end| *end != span.start) {
+                    return close.ok_or(LookupError::NotFound);
+                }
+                close = (span.end.timestamp() > after).then(|| span.end.clone());
             }
-            if let Some(end) = pending.take_if(|end| end.date() == date) {
-                return Ok(end);
-            }
+            last = date;
         }
-        Err(LookupError::NotFound)
+        close
+            .filter(|end| end.date() <= last)
+            .ok_or(LookupError::NotFound)
     }
 
     fn open_days(&self, range: impl RangeBounds<Date>) -> Result<Days<'_, Self>, LookupError> {

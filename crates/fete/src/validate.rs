@@ -1,9 +1,9 @@
 use std::collections::HashSet;
 
-use jiff::{ToSpan, civil::Time};
+use jiff::{SignedDuration, ToSpan, civil::Time};
 
 use crate::{
-    DefinitionError, Effect, Hours, Move, On,
+    DefinitionError, Effect, Hours, Move, On, Opens,
     definition::Definition,
     period::{Dated, Period},
 };
@@ -16,6 +16,9 @@ pub(crate) fn validate(definition: &Definition) -> Check {
     ensure(!definition.id.is_empty(), || "id is empty".into())?;
     ensure(!definition.covers.is_empty(), || {
         "coverage ends before it starts".into()
+    })?;
+    ensure(!definition.time_zone.is_empty(), || {
+        "time zone is missing".into()
     })?;
     check_periods("week", &definition.week, definition.covers)?;
     check_hours(definition)?;
@@ -63,7 +66,8 @@ fn check_spans(name: &str, spans: &[Hours]) -> Check {
         format!("hours `{name}` have no spans")
     })?;
     for span in spans {
-        ensure(ends_after(span.start, span.end), || {
+        let valid = span.opens != Opens::SameDay || ends_after(span.start, span.end);
+        ensure(valid, || {
             format!(
                 "hours `{name}` have a span that ends at or before its start of {}",
                 span.start
@@ -71,8 +75,7 @@ fn check_spans(name: &str, spans: &[Hours]) -> Check {
         })?;
     }
     for pair in spans.windows(2) {
-        let ordered = pair[0].end != Time::midnight() && pair[0].end <= pair[1].start;
-        ensure(ordered, || {
+        ensure(clock_range(&pair[0]).1 <= clock_range(&pair[1]).0, || {
             format!("hours `{name}` have spans that overlap or are out of order")
         })?;
     }
@@ -126,6 +129,7 @@ fn check_occurrence(label: &str, on: &On, earlier: &HashSet<&str>) -> Check {
                 format!("{label} refers to `{rule}`, which is not an earlier rule")
             })
         }
+        On::Dates(dates) => ensure(!dates.is_empty(), || format!("{label} has no dates")),
         On::Weekly(_) | On::Custom(_) => Ok(()),
     }
 }
@@ -178,6 +182,33 @@ fn check_days(label: &str, days: i16) -> Check {
     ensure(days.unsigned_abs() <= MAX_DAYS, || {
         format!("{label} moves by more than {MAX_DAYS} days")
     })
+}
+
+/// Whether some day could open before the previous one has closed, going by the
+/// clock alone.
+pub(crate) fn may_overlap(definition: &Definition) -> bool {
+    let ranges = || {
+        let periods = definition.hours.values().flatten();
+        periods.flat_map(|dated| &dated.value).map(clock_range)
+    };
+    let earliest_start = ranges().map(|(start, _)| start).min();
+    let latest_end = ranges().map(|(_, end)| end).max();
+    earliest_start
+        .zip(latest_end)
+        .is_some_and(|(start, end)| end - SignedDuration::from_hours(24) > start)
+}
+
+/// Start and end counted from the midnight that begins the day before.
+fn clock_range(span: &Hours) -> (SignedDuration, SignedDuration) {
+    let since_midnight = |time: Time| time.duration_since(Time::midnight());
+    let day = SignedDuration::from_hours(24);
+    let opening_day = match span.opens {
+        Opens::SameDay => day,
+        _ => SignedDuration::ZERO,
+    };
+    let start = opening_day + since_midnight(span.start);
+    let end = opening_day + since_midnight(span.end);
+    (start, if end <= start { end + day } else { end })
 }
 
 fn ends_after(start: Time, end: Time) -> bool {
