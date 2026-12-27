@@ -1,0 +1,13 @@
+fete: 1
+id: forex
+name: Foreign exchange
+aliases: [FOREX, FX, Forex]
+time_zone: America/New_York
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "17:00" }]

@@ -1,0 +1,36 @@
+fete: 1
+id: pt.euronext
+name: Euronext Lisbon
+aliases: [XLIS]
+time_zone: Europe/Lisbon
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:00", end: "16:30" }]
+  early:
+    - spans: [{ kind: regular, start: "08:00", end: "13:05" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, effect: closed }
+  - { id: carnival,              date: { easter: western, days: -47 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,         date: { easter: western, days: 1 }, effect: closed }
+  - { id: corpus-christi,        date: { easter: western, days: 60 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: liberty,               date: { month: 4, day: 25 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: labour,                date: { month: 5, day: 1 }, effect: closed }
+  - { id: portugal,              date: { month: 6, day: 10 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: saint-anthony,         date: { month: 6, day: 13 }, when: { through: 2002-01-01 }, effect: closed }
+  - { id: assumption,            date: { month: 8, day: 15 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: republic,              date: { month: 10, day: 5 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: all-saints,            date: { month: 11, day: 1 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: independence,          date: { month: 12, day: 1 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: immaculate-conception, date: { month: 12, day: 8 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, when: { through: 2003-01-01 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,                date: { month: 12, day: 26 }, effect: closed }
+  - { id: christmas-eve-2,       date: { month: 12, day: 24 }, when: { from: 2003-01-01 }, effect: { hours: early } }
+  - { id: new-year-eve,          date: { month: 12, day: 31 }, effect: { hours: early } }

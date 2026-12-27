@@ -1,0 +1,5 @@
+fete: 1
+extends: cn.shfe
+id: cn.dce
+name: Dalian Commodity Exchange, day session
+aliases: [DCE, DCE_Day, DCE_LH]

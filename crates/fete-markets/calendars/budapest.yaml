@@ -1,0 +1,41 @@
+fete: 1
+id: hu.bse
+name: Budapest Stock Exchange
+aliases: [XBUD]
+time_zone: Europe/Budapest
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: new-year-2,               date: { month: 1, day: 1 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: new-year-3,               date: { month: 1, day: 1 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: national,                 date: { month: 3, day: 15 }, effect: closed }
+  - { id: national-day-extra-monday, date: { month: 3, day: 15 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: national-day-extra-friday, date: { month: 3, day: 15 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, when: { from: 2012-01-01 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: labour-2,                 date: { month: 5, day: 1 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: labour-3,                 date: { month: 5, day: 1 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: whit-monday,              date: { easter: western, days: 50 }, effect: closed }
+  - { id: st-stephen,               date: { month: 8, day: 20 }, effect: closed }
+  - { id: st-stephen-day-extra-monday, date: { month: 8, day: 20 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: st-stephen-day-extra-friday, date: { month: 8, day: 20 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: national-2,               date: { month: 10, day: 23 }, effect: closed }
+  - { id: national-day-extra-monday-2, date: { month: 10, day: 23 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: national-day-extra-friday-2, date: { month: 10, day: 23 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: all-saints,               date: { month: 11, day: 1 }, effect: closed }
+  - { id: all-saints-2,             date: { month: 11, day: 1 }, observe: { tue: -1 }, when: { weekdays: [tue] }, effect: closed }
+  - { id: all-saints-3,             date: { month: 11, day: 1 }, observe: { thu: 1 }, when: { weekdays: [thu] }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: second-day-of-christmas,  date: { month: 12, day: 26 }, effect: closed }
+  - { id: second-day-of-christmas-extra-friday, date: { month: 12, day: 26 }, observe: { thu: 1 }, when: { from: 2013-01-01, weekdays: [thu] }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, when: { from: 2011-01-01 }, effect: closed }

@@ -1,0 +1,12 @@
+fete: 1
+extends: de.eurex
+id: de.eurex.bonds
+name: Eurex fixed income futures
+aliases: [EUREX_Bond]
+
+hours:
+  default:
+    - through: 2018-12-09
+      spans: [{ kind: regular, start: "08:00", end: "22:00" }]
+    - from: 2018-12-10
+      spans: [{ kind: regular, start: "01:10", end: "22:00" }]

@@ -1,0 +1,32 @@
+fete: 1
+id: us.cme
+name: CME Globex
+aliases: [CMES]
+time_zone: America/Chicago
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "16:00" }]
+  early:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:00" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr, date: { month: 1, weekday: mon, nth: 3 }, effect: { hours: early } }
+  - { id: presidents,            date: { month: 2, weekday: mon, nth: 3 }, effect: { hours: early } }
+  - { id: memorial,              date: { month: 5, weekday: mon, nth: -1 }, effect: { hours: early } }
+  - { id: juneteenth,            date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2022-01-01 }, effect: { hours: early } }
+  - { id: labor,                 date: { month: 9, weekday: mon, nth: 1 }, effect: { hours: early } }
+  - { id: independence,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: { hours: early } }
+  - { id: thanksgiving,          date: { month: 11, weekday: thu, nth: 4 }, effect: { hours: early } }
+  - { id: black-friday,          date: { rule: thanksgiving, days: 1 }, effect: { hours: early } }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: early } }
+
+exceptions:
+  - { date: [2004-06-11, 2007-01-02, 2018-12-05, 2025-01-09], name: National Days of Mourning, effect: closed }

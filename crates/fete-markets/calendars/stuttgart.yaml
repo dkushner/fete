@@ -1,0 +1,9 @@
+fete: 1
+extends: de.eurex
+id: de.stuttgart
+name: Stuttgart Stock Exchange
+aliases: [XSTU]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "07:30", end: "22:00" }]

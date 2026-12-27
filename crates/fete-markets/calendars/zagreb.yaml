@@ -1,0 +1,38 @@
+fete: 1
+id: hr.zse
+name: Zagreb Stock Exchange
+aliases: [XZAG]
+time_zone: Europe/Zagreb
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "16:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: epiphany,                 date: { month: 1, day: 6 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: national,                 date: { month: 5, day: 30 }, when: { from: 2020-01-01 }, effect: closed }
+  - { id: national-2,               date: { month: 6, day: 25 }, when: { from: 2002-01-01, through: 2020-01-01 }, effect: closed }
+  - { id: national-3,               date: { month: 5, day: 30 }, when: { through: 2002-01-01 }, effect: closed }
+  - { id: corpus-christi,           date: { easter: western, days: 60 }, when: { from: 2002-01-01 }, effect: closed }
+  - { id: anti-fascist-struggle,    date: { month: 6, day: 22 }, effect: closed }
+  - { id: victory-and-homeland-thanksgiving, date: { month: 8, day: 5 }, effect: closed }
+  - { id: assumption,               date: { month: 8, day: 15 }, effect: closed }
+  - { id: independence,             date: { month: 10, day: 8 }, when: { from: 2002-01-01, through: 2020-01-01 }, effect: closed }
+  - { id: all-saints,               date: { month: 11, day: 1 }, effect: closed }
+  - { id: remembrance,              date: { month: 11, day: 18 }, when: { from: 2020-01-01 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: st-stephen,               date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, effect: closed }
+
+exceptions:
+  - { date: [2022-12-29, 2022-12-30], effect: closed }
+  - { date: 2024-04-17, effect: closed }

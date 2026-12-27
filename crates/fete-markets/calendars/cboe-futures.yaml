@@ -1,0 +1,35 @@
+fete: 1
+id: us.cfe
+name: Cboe Futures Exchange
+aliases: [CFE, CBOE_Futures, XCBF]
+time_zone: America/Chicago
+covers: { from: 2004-03-26 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "15:15" }]
+  early:
+    - spans: [{ kind: regular, start: "08:30", end: "12:15" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr, date: { month: 1, weekday: mon, nth: 3 }, effect: closed }
+  - { id: presidents,            date: { month: 2, weekday: mon, nth: 3 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: juneteenth,            date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2022-06-19 }, effect: closed }
+  - { id: independence,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: memorial,              date: { month: 5, weekday: mon, nth: -1 }, effect: closed }
+  - { id: labor,                 date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: thanksgiving,          date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: july-3,                date: { month: 7, day: 3 }, when: { weekdays: [mon, tue, thu] }, effect: { hours: early } }
+  - { id: july-3-wed,            date: { month: 7, day: 3 }, when: { from: 2013-01-01, weekdays: [wed] }, effect: { hours: early } }
+  - { id: black-friday,          date: { rule: thanksgiving, days: 1 }, effect: { hours: early } }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: early } }
+
+exceptions:
+  - { date: [2004-06-11, 2007-01-02, 2018-12-05, 2025-01-09], name: National Days of Mourning, effect: closed }
+  - { date: [2012-10-29, 2012-10-30], name: Hurricane Sandy, effect: closed }

@@ -1,0 +1,5 @@
+fete: 1
+extends: cn.shfe
+id: cn.czce
+name: Zhengzhou Commodity Exchange, day session
+aliases: [CZCE, ZCE, CZCE_Day, CZCE_AP, CZCE_SF, CZCE_SM, CZCE_UR]

@@ -1,0 +1,36 @@
+fete: 1
+id: si.ljse
+name: Ljubljana Stock Exchange
+aliases: [XLJU]
+time_zone: Europe/Ljubljana
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:15", end: "15:15" }]
+
+rules:
+  - { id: new-year,               date: { month: 1, day: 1 }, effect: closed }
+  - { id: new-year-2,             date: { month: 1, day: 2 }, when: { from: 2017-01-01 }, effect: closed }
+  - { id: new-year-3,             date: { month: 1, day: 2 }, when: { through: 2013-01-01 }, effect: closed }
+  - { id: preseren,               date: { month: 2, day: 8 }, effect: closed }
+  - { id: good-friday,            date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,          date: { easter: western, days: 1 }, effect: closed }
+  - { id: resistance,             date: { month: 4, day: 27 }, effect: closed }
+  - { id: labour,                 date: { month: 5, day: 1 }, effect: closed }
+  - { id: labour-2,               date: { month: 5, day: 2 }, effect: closed }
+  - { id: statehood,              date: { month: 6, day: 25 }, effect: closed }
+  - { id: assumption,             date: { month: 8, day: 15 }, effect: closed }
+  - { id: reformation,            date: { month: 10, day: 31 }, effect: closed }
+  - { id: all-saints,             date: { month: 11, day: 1 }, effect: closed }
+  - { id: christmas-eve,          date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,              date: { month: 12, day: 25 }, effect: closed }
+  - { id: independence-and-unity, date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,           date: { month: 12, day: 31 }, effect: closed }
+
+exceptions:
+  - { date: [2017-02-02, 2017-02-03], effect: closed }
+  - { date: 2023-08-14, effect: closed }

@@ -1,0 +1,12 @@
+fete: 1
+extends: cn.sse
+id: cn.shfe
+name: Shanghai Futures Exchange, day session
+aliases: [SHFE, SHFE_Day]
+
+hours:
+  default:
+    - spans:
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }

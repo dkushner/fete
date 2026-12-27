@@ -1,0 +1,14 @@
+fete: 1
+extends: cn.shfe
+id: cn.ine.copper
+name: Shanghai bonded copper futures
+aliases: [INE_Copper, INE_BC]
+covers: { from: 2020-11-19, through: 2027-12-31 }
+
+hours:
+  default:
+    - spans:
+        - { kind: night,   opens: previous_week_day, start: "21:00", end: "01:00" }
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }

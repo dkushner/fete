@@ -1,0 +1,24 @@
+fete: 1
+id: it.euronext
+name: Euronext Milan
+aliases: [XMIL]
+time_zone: Europe/Rome
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:30" }]
+
+rules:
+  - { id: new-year,      date: { month: 1, day: 1 }, effect: closed }
+  - { id: good-friday,   date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday, date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,        date: { month: 5, day: 1 }, effect: closed }
+  - { id: ferragosto,    date: { month: 8, day: 15 }, effect: closed }
+  - { id: christmas-eve, date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,     date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,        date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,  date: { month: 12, day: 31 }, effect: closed }

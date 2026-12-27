@@ -1,0 +1,46 @@
+fete: 1
+id: us.cme.globex.equities
+name: CME Globex equity index
+aliases: [CME Globex Equity]
+time_zone: America/Chicago
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "16:00" }]
+  until-1030:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "10:30" }]
+  until-1215:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:15" }]
+  until-1200:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:00" }]
+  until-0815:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "08:15" }]
+
+rules:
+  - { id: new-year,                date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,             date: { easter: western, days: -2 }, when: { except_years: [2010, 2012, 2015, 2021, 2023, 2026] }, effect: closed }
+  - { id: christmas,               date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr,   date: { month: 1, weekday: mon, nth: 3 }, when: { through: 2014-12-31 }, effect: { hours: until-1030 } }
+  - { id: presidents,              date: { month: 2, weekday: mon, nth: 3 }, when: { through: 2014-12-31 }, effect: { hours: until-1030 } }
+  - { id: memorial,                date: { month: 5, weekday: mon, nth: -1 }, when: { through: 2013-12-31 }, effect: { hours: until-1030 } }
+  - { id: independence,            date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, when: { through: 2013-12-31 }, effect: { hours: until-1030 } }
+  - { id: labor,                   date: { month: 9, weekday: mon, nth: 1 }, when: { through: 2013-12-31 }, effect: { hours: until-1030 } }
+  - { id: black-friday,            date: { month: 11, weekday: thu, nth: 4 }, when: { through: 2013-12-31 }, effect: { hours: until-1030 } }
+  - { id: independence-2,          date: { month: 7, day: 4 }, observe: { tue: -1, wed: -1, thu: -1, fri: -1 }, when: { weekdays: [tue, wed, thu, fri] }, effect: { hours: until-1215 } }
+  - { id: thanksgiving-date,       date: { month: 11, weekday: thu, nth: 4 }, effect: none }
+  - { id: black-friday-2,          date: { rule: thanksgiving-date, days: 1 }, effect: { hours: until-1215 } }
+  - { id: christmas-eve,           date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: until-1215 } }
+  - { id: martin-luther-king-jr-2, date: { month: 1, weekday: mon, nth: 3 }, when: { from: 2015-01-01 }, effect: { hours: until-1200 } }
+  - { id: presidents-2,            date: { month: 2, weekday: mon, nth: 3 }, when: { from: 2015-01-01 }, effect: { hours: until-1200 } }
+  - { id: memorial-2,              date: { month: 5, weekday: mon, nth: -1 }, when: { from: 2014-01-01 }, effect: { hours: until-1200 } }
+  - { id: independence-3,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, when: { from: 2014-01-01 }, effect: { hours: until-1200 } }
+  - { id: labor-2,                 date: { month: 9, weekday: mon, nth: 1 }, when: { from: 2014-01-01 }, effect: { hours: until-1200 } }
+  - { id: black-friday-3,          date: { month: 11, weekday: thu, nth: 4 }, when: { from: 2014-01-01 }, effect: { hours: until-1200 } }
+  - { id: juneteenth,              date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2022-06-19 }, effect: { hours: until-1200 } }
+  - { id: good-friday-2,           date: { easter: western, days: -2 }, when: { from: 2010-01-01, through: 2012-12-31, except_years: [2011] }, effect: { hours: until-0815 } }
+  - { id: good-friday-3,           date: { easter: western, days: -2 }, when: { from: 2015-01-01, through: 2015-12-31 }, effect: { hours: until-0815 } }
+  - { id: good-friday-4,           date: { easter: western, days: -2 }, when: { from: 2021-01-01, except_years: [2022, 2024, 2025, 2027] }, effect: { hours: until-0815 } }

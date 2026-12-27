@@ -234,7 +234,20 @@ let hillside = Calendar::from_yaml_with(&std::fs::read_to_string("hillside.yaml"
 
 ## Ready-Made Calendars
 
-The `fete-markets` crate holds stock exchange calendars. It has New York so far.
+The `fete-markets` crate holds more than 100 calendars for stock, futures and bond
+markets. Each one has a function, and `find` looks them up by id or by a common name such
+as a MIC.
+
+```rust,ignore
+use fete::ScheduleExt;
+
+let new_york = fete_markets::new_york();
+let london = fete_markets::find("XLON").unwrap();
+let next = london.next_open_day(date(2026, 12, 24))?;
+```
+
+Most start in 2000. Markets that announce their holidays year by year end where the known dates
+end, usually in 2027.
 
 ## License
 

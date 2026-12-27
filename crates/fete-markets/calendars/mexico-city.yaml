@@ -1,0 +1,32 @@
+fete: 1
+id: mx.bmv
+name: Mexican Stock Exchange
+aliases: [XMEX]
+time_zone: America/Mexico_City
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "15:00" }]
+
+rules:
+  - { id: new-year,          date: { month: 1, day: 1 }, effect: closed }
+  - { id: constitution,      date: { month: 2, day: 5 }, when: { through: 2007-01-01 }, effect: closed }
+  - { id: constitution-day,  date: { month: 2, weekday: mon, nth: 1 }, when: { from: 2007-01-01 }, effect: closed }
+  - { id: juarez-birthday,   date: { month: 3, day: 21 }, when: { through: 2007-01-01 }, effect: closed }
+  - { id: juarez-birthday-2, date: { month: 3, weekday: mon, nth: 3 }, when: { from: 2007-01-01 }, effect: closed }
+  - { id: maundy-thursday,   date: { easter: western, days: -3 }, effect: closed }
+  - { id: good-friday,       date: { easter: western, days: -2 }, effect: closed }
+  - { id: labour,            date: { month: 5, day: 1 }, effect: closed }
+  - { id: independence,      date: { month: 9, day: 16 }, effect: closed }
+  - { id: all-souls,         date: { month: 11, day: 2 }, when: { from: 2006-01-01 }, effect: closed }
+  - { id: revolution,        date: { month: 11, day: 20 }, when: { through: 2007-01-01 }, effect: closed }
+  - { id: revolution-day,    date: { month: 11, weekday: mon, nth: 3 }, when: { from: 2007-01-01 }, effect: closed }
+  - { id: banking,           date: { month: 12, day: 12 }, effect: closed }
+  - { id: christmas,         date: { month: 12, day: 25 }, effect: closed }
+
+exceptions:
+  - { date: 2010-09-17, effect: closed }

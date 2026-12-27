@@ -1,0 +1,9 @@
+fete: 1
+extends: tw.twse
+id: tw.taifex.day
+name: Taiwan Futures Exchange, day session
+aliases: [TAIFEX_Day]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:45", end: "13:45" }]

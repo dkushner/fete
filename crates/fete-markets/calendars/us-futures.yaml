@@ -1,0 +1,18 @@
+fete: 1
+id: us.futures
+name: US futures
+aliases: [us_futures]
+time_zone: America/New_York
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "18:00", end: "18:00" }]
+
+rules:
+  - { id: new-year,    date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday, date: { easter: western, days: -2 }, effect: closed }
+  - { id: christmas,   date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }

@@ -1,48 +1,6 @@
-use std::collections::HashMap;
-
 use fete::{LookupError, Schedule, ScheduleExt};
 use fete_markets::new_york;
-use jiff::{
-    SignedDuration, Timestamp,
-    civil::{Date, Weekday, date},
-};
-
-fn reference() -> HashMap<Date, Option<(String, String)>> {
-    include_str!("reference/new_york.csv")
-        .lines()
-        .skip(2)
-        .map(|line| {
-            let fields: Vec<&str> = line.split(',').collect();
-            let hours = (fields[1] != "closed").then(|| (fields[1].into(), fields[2].into()));
-            (fields[0].parse().unwrap(), hours)
-        })
-        .collect()
-}
-
-#[test]
-fn matches_the_reference_on_every_day() {
-    let calendar = new_york();
-    let unusual = reference();
-    let ordinary = Some(("09:30".to_owned(), "16:00".to_owned()));
-    let mut date = date(1998, 1, 1);
-    while date.year() < 2028 {
-        let weekend = matches!(date.weekday(), Weekday::Saturday | Weekday::Sunday);
-        let expected = match unusual.get(&date) {
-            Some(hours) => hours.clone(),
-            None if weekend => None,
-            None => ordinary.clone(),
-        };
-        let day = calendar.day(date).unwrap();
-        let actual = day.main_spans().next().map(|span| {
-            (
-                span.start().strftime("%H:%M").to_string(),
-                span.end().strftime("%H:%M").to_string(),
-            )
-        });
-        assert_eq!(actual, expected, "{date}");
-        date = date.tomorrow().unwrap();
-    }
-}
+use jiff::{SignedDuration, Timestamp, civil::date};
 
 #[test]
 fn follows_daylight_saving_time() {

@@ -1,0 +1,32 @@
+fete: 1
+id: ca.tsx
+name: Toronto Stock Exchange
+aliases: [TSX, TSXV, XTSE]
+time_zone: America/Toronto
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:30", end: "16:00" }]
+  early:
+    - spans: [{ kind: regular, start: "09:30", end: "13:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: family,                   date: { month: 2, weekday: mon, nth: 3 }, when: { from: 2008-01-01 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: anchor-victoria,          date: { month: 5, weekday: fri, nth: 3 }, effect: none }
+  - { id: victoria,                 date: { rule: anchor-victoria, days: 3 }, effect: closed }
+  - { id: canada,                   date: { month: 7, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: civic,                    date: { month: 8, weekday: mon, nth: 1 }, effect: closed }
+  - { id: labor,                    date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: thanksgiving,             date: { month: 10, weekday: mon, nth: 2 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, observe: { sat: 2, sun: 2 }, effect: closed }
+  - { id: boxing,                   date: { month: 12, day: 26 }, observe: { sat: 2, sun: 2 }, effect: closed }
+  - { id: christmas-eve-early-close, date: { month: 12, day: 24 }, when: { from: 2010-01-01 }, effect: { hours: early } }
+
+exceptions:
+  - { date: 2001-09-12, name: September 11, effect: closed }

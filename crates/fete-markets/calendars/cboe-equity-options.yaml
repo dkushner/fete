@@ -1,0 +1,13 @@
+fete: 1
+extends: us.nyse
+id: us.cboe.equity-options
+name: Cboe equity options
+aliases: [CBOE_Equity_Options]
+time_zone: America/Chicago
+covers: { from: 2004-01-01 }
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "15:00" }]
+  early:
+    - spans: [{ kind: regular, start: "08:30", end: "12:00" }]

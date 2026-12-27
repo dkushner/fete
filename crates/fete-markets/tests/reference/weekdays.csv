@@ -1,0 +1,7 @@
+# pandas_market_calendars 5.7.3, 24/5
+date,repeats,hours
+2000-01-03,weekly,00:00/1d00:00
+2000-01-04,weekly,00:00/1d00:00
+2000-01-05,weekly,00:00/1d00:00
+2000-01-06,weekly,00:00/1d00:00
+2000-01-07,weekly,00:00/1d00:00

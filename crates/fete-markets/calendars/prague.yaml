@@ -1,0 +1,34 @@
+fete: 1
+id: cz.pse
+name: Prague Stock Exchange
+aliases: [XPRA]
+time_zone: Europe/Prague
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "16:20" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, when: { from: 2013-01-01 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: liberation,               date: { month: 5, day: 8 }, effect: closed }
+  - { id: saints-cyril-and-methodius, date: { month: 7, day: 5 }, effect: closed }
+  - { id: jan-hus,                  date: { month: 7, day: 6 }, effect: closed }
+  - { id: czech-statehood,          date: { month: 9, day: 28 }, effect: closed }
+  - { id: independence,             date: { month: 10, day: 28 }, effect: closed }
+  - { id: struggle-for-freedom-and-democracy, date: { month: 11, day: 17 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: second-day-of-christmas,  date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, effect: closed }
+
+exceptions:
+  - { date: 2002-08-14, effect: closed }
+  - { date: 2004-01-02, effect: closed }
+  - { date: 2005-01-03, effect: closed }

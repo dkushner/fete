@@ -1,0 +1,62 @@
+fete: 1
+id: ph.pse
+name: Philippine Stock Exchange
+aliases: [XPHS]
+time_zone: Asia/Manila
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:30", end: "15:30" }]
+
+rules:
+  - { id: new-year,                date: { month: 1, day: 1 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: people-power-revolution, date: { month: 2, day: 25 }, when: { from: 2016-01-01, through: 2022-01-01 }, effect: closed }
+  - { id: araw-ng-kagitingan,      date: { month: 4, day: 9 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: maundy-thursday,         date: { easter: western, days: -3 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: good-friday,             date: { easter: western, days: -2 }, effect: closed }
+  - { id: labour,                  date: { month: 5, day: 1 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: independence,            date: { month: 6, day: 12 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: ninoy-aquino,            date: { month: 8, day: 21 }, when: { from: 2011-01-01, through: 2023-12-31 }, effect: closed }
+  - { id: ninoy-aquino-2,          date: { month: 8, day: 21 }, observe: { wed: 2 }, when: { from: 2024-01-01 }, effect: closed }
+  - { id: national-heroes,         date: { month: 8, weekday: mon, nth: -1 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: all-saints,              date: { month: 11, day: 1 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: friday-after-all-saint,  date: { month: 11, day: 2 }, when: { from: 2011-01-01, weekdays: [fri] }, effect: closed }
+  - { id: bonifacio,               date: { month: 11, day: 30 }, when: { from: 2011-01-01, through: 2022-12-31 }, effect: closed }
+  - { id: bonifacio-2,             date: { month: 11, day: 30 }, observe: { thu: -3 }, when: { from: 2023-01-01 }, effect: closed }
+  - { id: immaculate-conception,   date: { month: 12, day: 8 }, when: { from: 2017-01-01 }, effect: closed }
+  - { id: christmas-eve,           date: { month: 12, day: 24 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: christmas,               date: { month: 12, day: 25 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: rizal,                   date: { month: 12, day: 30 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: new-year-eve,            date: { month: 12, day: 31 }, when: { from: 2011-01-01 }, effect: closed }
+
+exceptions:
+  - { date: [2002-01-01, 2002-02-25, 2002-03-28, 2002-04-08, 2002-05-01, 2002-06-12, 2002-07-15, 2002-10-31, 2002-11-01, 2002-12-06, 2002-12-24, 2002-12-25, 2002-12-30, 2002-12-31], effect: closed }
+  - { date: [2003-01-01, 2003-02-25, 2003-04-07, 2003-04-17, 2003-05-01, 2003-05-02, 2003-06-13, 2003-08-22, 2003-11-26, 2003-12-24, 2003-12-25, 2003-12-26, 2003-12-31], effect: closed }
+  - { date: [2004-01-01, 2004-01-02, 2004-02-25, 2004-04-07, 2004-04-08, 2004-05-10, 2004-11-01, 2004-11-15, 2004-11-29, 2004-12-03, 2004-12-24, 2004-12-27, 2004-12-30, 2004-12-31], effect: closed }
+  - { date: [2005-02-25, 2005-03-23, 2005-03-24, 2005-05-02, 2005-06-13, 2005-07-25, 2005-08-29, 2005-10-31, 2005-11-01, 2005-11-04, 2005-11-28, 2005-12-26, 2005-12-30], effect: closed }
+  - { date: [2006-04-13, 2006-05-01, 2006-06-12, 2006-07-24, 2006-08-21, 2006-09-28, 2006-09-29, 2006-10-24, 2006-11-01, 2006-12-01, 2006-12-25, 2006-12-26], effect: closed }
+  - { date: [2007-01-01, 2007-04-05, 2007-04-09, 2007-05-01, 2007-05-14, 2007-06-11, 2007-08-20, 2007-08-27, 2007-10-12, 2007-10-29, 2007-11-01, 2007-11-02, 2007-11-30, 2007-12-24, 2007-12-25, 2007-12-31], effect: closed }
+  - { date: [2008-01-01, 2008-02-25, 2008-03-20, 2008-04-07, 2008-05-01, 2008-06-09, 2008-08-18, 2008-08-25, 2008-10-01, 2008-12-01, 2008-12-25, 2008-12-26, 2008-12-29, 2008-12-30, 2008-12-31], effect: closed }
+  - { date: [2009-01-01, 2009-01-02, 2009-04-06, 2009-04-09, 2009-05-01, 2009-06-12, 2009-07-17, 2009-08-05, 2009-08-21, 2009-08-31, 2009-09-07, 2009-09-21, 2009-11-02, 2009-11-30, 2009-12-24, 2009-12-25, 2009-12-30, 2009-12-31], effect: closed }
+  - { date: [2010-01-01, 2010-04-01, 2010-04-09, 2010-05-03, 2010-05-10, 2010-06-14, 2010-06-30, 2010-08-30, 2010-09-10, 2010-10-25, 2010-11-01, 2010-11-16, 2010-11-29, 2010-12-24, 2010-12-27, 2010-12-31], effect: closed }
+  - { date: [2011-06-20, 2011-08-30, 2011-09-27, 2011-10-31, 2011-11-07], effect: closed }
+  - { date: [2012-01-23, 2012-08-07, 2012-08-20, 2012-10-26], effect: closed }
+  - { date: [2013-05-13, 2013-08-09, 2013-08-19, 2013-08-20, 2013-10-15, 2013-10-28], effect: closed }
+  - { date: [2014-01-31, 2014-07-16, 2014-07-29, 2014-09-19, 2014-10-06, 2014-12-08, 2014-12-26], effect: closed }
+  - { date: [2015-01-02, 2015-01-15, 2015-01-16, 2015-02-19, 2015-07-17, 2015-09-25, 2015-11-18, 2015-11-19], effect: closed }
+  - { date: [2016-02-08, 2016-05-09, 2016-07-06, 2016-09-12, 2016-10-31, 2016-12-26], effect: closed }
+  - { date: [2017-01-02, 2017-04-28, 2017-06-26, 2017-09-01, 2017-09-12, 2017-10-16, 2017-10-31, 2017-12-26], effect: closed }
+  - { date: [2018-01-02, 2018-02-16, 2018-05-14, 2018-06-15], effect: closed }
+  - { date: [2019-02-05, 2019-05-13, 2019-06-05, 2019-08-12], effect: closed }
+  - { date: [2020-05-25, 2020-07-31, 2020-11-02], effect: closed }
+  - { date: [2021-02-12, 2021-05-13, 2021-07-20], effect: closed }
+  - { date: [2022-02-01, 2022-05-03, 2022-05-09, 2022-10-31], effect: closed }
+  - { date: [2023-01-02, 2023-02-24, 2023-04-10, 2023-04-21, 2023-06-28, 2023-10-30, 2023-11-02, 2023-12-26], effect: closed }
+  - { date: [2024-02-09, 2024-04-10, 2024-06-17], effect: closed }
+  - { date: [2025-01-29, 2025-04-01, 2025-05-12, 2025-06-06, 2025-10-31], effect: closed }
+  - { date: [2026-02-17, 2026-03-20, 2026-05-27], effect: closed }
+  - { date: [2027-03-10, 2027-05-17], effect: closed }

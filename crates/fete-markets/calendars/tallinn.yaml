@@ -1,0 +1,30 @@
+fete: 1
+id: ee.nasdaq
+name: Nasdaq Tallinn
+aliases: [XTAL]
+time_zone: Europe/Tallinn
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "10:00", end: "16:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: independence,             date: { month: 2, day: 24 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: spring,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: ascension,                date: { easter: western, days: 39 }, effect: closed }
+  - { id: victory,                  date: { month: 6, day: 23 }, effect: closed }
+  - { id: saint-john,               date: { month: 6, day: 24 }, effect: closed }
+  - { id: independence-restoration, date: { month: 8, day: 20 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, effect: closed }
+  - { id: boxing,                   date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, effect: closed }
+
+exceptions:
+  - { date: 2023-12-25, effect: closed }

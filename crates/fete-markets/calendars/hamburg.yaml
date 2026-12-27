@@ -1,0 +1,5 @@
+fete: 1
+extends: de.dusseldorf
+id: de.hamburg
+name: Hamburg Stock Exchange
+aliases: [XHAM]

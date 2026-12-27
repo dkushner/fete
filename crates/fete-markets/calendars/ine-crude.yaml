@@ -1,0 +1,22 @@
+fete: 1
+extends: cn.shfe
+id: cn.ine.crude
+name: Shanghai crude oil futures
+aliases: [INE_Crude, INE_SC]
+covers: { from: 2018-03-26, through: 2027-12-31 }
+
+hours:
+  default:
+    - spans:
+        - { kind: night,   opens: previous_week_day, start: "21:00", end: "02:30" }
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }
+  day-only:
+    - spans:
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }
+
+exceptions:
+  - { date: { from: 2020-02-03, through: 2020-05-06 }, name: Night trading suspended, effect: { hours: day-only } }
