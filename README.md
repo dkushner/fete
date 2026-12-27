@@ -17,7 +17,9 @@ cargo add fete --git https://github.com/dkushner/fete
 cargo add jiff
 ```
 
-## Business hours
+## Examples
+
+### Business Hours
 
 This shop closes for lunch, keeps shorter hours on Saturday and takes two
 holidays. When Christmas falls on a Sunday, it closes on the next open day.
@@ -51,7 +53,7 @@ assert_eq!(reopens.time(), time(14, 0, 0, 0));
 assert_eq!(shop.next_open_day(date(2026, 12, 24)).unwrap(), date(2026, 12, 26));
 ```
 
-## School hours
+### School Hours
 
 A school year has a first and last day, early finishes and long breaks. Each
 kind of time gets its own name, and `main_spans` picks the ones that count as
@@ -96,7 +98,7 @@ assert!(school.day(date(2027, 7, 1)).is_err());
 Dates outside `covers` return an error, so a missing school year never looks
 like a closed one.
 
-## Appointment slots
+### Appointment Slots
 
 `slots` cuts open time into equal lengths and skips everything else. A shorter
 slot at the end of the day is kept unless you ask for `whole_only`.
@@ -127,7 +129,7 @@ assert_eq!(starts, [
 ]);
 ```
 
-## YAML
+### YAML
 
 Turn on the `yaml` feature to keep a calendar in a file. Put quotes around
 times.
@@ -164,13 +166,13 @@ exceptions:
 let library = Calendar::from_yaml(&std::fs::read_to_string("library.yaml")?)?;
 ```
 
-## How a day is decided
+## How a Day Is Decided
 
 1. The weekly pattern says whether the day is open.
 2. Rules apply in the order they were added. A day closed by a rule stays closed.
 3. Exceptions apply last and override rules.
 
-## Ready-made calendars
+## Ready-Made Calendars
 
 The `fete-markets` crate holds stock exchange calendars. It has New York so far.
 
