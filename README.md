@@ -1,5 +1,9 @@
 # fete
 
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dkushner/fete/blob/master/LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/fete.svg)](https://crates.io/crates/fete)
+[![Downloads](https://img.shields.io/crates/d/fete.svg)](https://crates.io/crates/fete)
+
 Fete lets you define complex schedules and ask questions about them. You describe a weekly
 pattern, the hours, and the days that break the pattern. Fete then tells you
 which days are open, during which hours, and why.
