@@ -18,7 +18,7 @@ mod yaml;
 
 pub use builder::Builder;
 pub use calendar::Calendar;
-pub use definition::{Easter, Effect, Hours, Move, On, Rule};
+pub use definition::{Easter, Effect, Hours, Move, On, Opens, Rule};
 pub use error::{DefinitionError, LookupError};
 pub use schedule::{Day, Days, Schedule, ScheduleExt, Span};
 pub use slots::{Slot, Slots};

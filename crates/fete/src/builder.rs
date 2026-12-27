@@ -11,6 +11,8 @@ use crate::{
 #[derive(Clone, Debug)]
 pub struct Builder {
     definition: Definition,
+    parent: Option<Definition>,
+    removed_rules: Vec<String>,
 }
 
 impl Builder {
@@ -21,6 +23,15 @@ impl Builder {
                 time_zone,
                 ..Definition::default()
             },
+            parent: None,
+            removed_rules: Vec::new(),
+        }
+    }
+
+    pub(crate) fn extending(id: String, parent: Definition) -> Self {
+        Self {
+            parent: Some(parent),
+            ..Self::new(id, String::new())
         }
     }
 
@@ -34,6 +45,12 @@ impl Builder {
         self
     }
 
+    pub fn time_zone(mut self, time_zone: impl Into<String>) -> Self {
+        self.definition.time_zone = time_zone.into();
+        self
+    }
+
+    /// When extending, an unlimited range keeps the one being extended.
     pub fn covers(mut self, range: impl RangeBounds<Date>) -> Self {
         self.definition.covers = Period::from_range(range);
         self
@@ -89,6 +106,19 @@ impl Builder {
         self
     }
 
+    /// Drops a rule added so far or one from the calendar being extended.
+    pub fn remove_rule(mut self, id: impl Into<String>) -> Self {
+        let id = id.into();
+        let has_rule = |definition: &Definition| definition.rules.iter().any(|rule| rule.id == id);
+        let is_own = has_rule(&self.definition);
+        let is_inherited = self.parent.as_ref().is_some_and(has_rule);
+        self.definition.rules.retain(|rule| rule.id != id);
+        if is_inherited || !is_own {
+            self.removed_rules.push(id);
+        }
+        self
+    }
+
     /// Exceptions override rules.
     pub fn except(self, dates: impl IntoIterator<Item = Date>, effect: Effect) -> Self {
         self.push_exception(dates, None, effect)
@@ -104,7 +134,18 @@ impl Builder {
     }
 
     pub fn build(self) -> Result<Calendar, DefinitionError> {
-        Calendar::from_definition(self.definition)
+        let definition = match &self.parent {
+            Some(parent) => self.definition.inherit(parent, &self.removed_rules)?,
+            None => match self.removed_rules.first() {
+                Some(id) => {
+                    return Err(DefinitionError::new(format!(
+                        "rule `{id}` cannot be removed because the calendar does not have it"
+                    )));
+                }
+                None => self.definition,
+            },
+        };
+        Calendar::from_definition(definition)
     }
 
     fn push_exception(

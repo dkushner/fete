@@ -98,6 +98,16 @@ fn a_calendar_that_never_closes_has_no_next_close() {
     let now = utc("2026-01-05T12:00:00Z");
     assert_eq!(calendar.next_close(now), Err(LookupError::NotFound));
     assert_eq!(calendar.next_open(now), Err(LookupError::NotFound));
+
+    let january = calendar
+        .extend("january")
+        .covers(date(2026, 1, 1)..=date(2026, 1, 31))
+        .build()
+        .unwrap();
+    assert!(matches!(
+        january.next_close(now),
+        Err(LookupError::OutOfRange { .. })
+    ));
 }
 
 #[test]
