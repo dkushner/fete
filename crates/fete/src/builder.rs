@@ -109,9 +109,11 @@ impl Builder {
     /// Drops a rule added so far or one from the calendar being extended.
     pub fn remove_rule(mut self, id: impl Into<String>) -> Self {
         let id = id.into();
-        let has_rule = |definition: &Definition| definition.rules.iter().any(|rule| rule.id == id);
-        let is_own = has_rule(&self.definition);
-        let is_inherited = self.parent.as_ref().is_some_and(has_rule);
+        let is_own = self.definition.has_rule(&id);
+        let is_inherited = self
+            .parent
+            .as_ref()
+            .is_some_and(|parent| parent.has_rule(&id));
         self.definition.rules.retain(|rule| rule.id != id);
         if is_inherited || !is_own {
             self.removed_rules.push(id);

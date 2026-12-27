@@ -257,6 +257,10 @@ pub(crate) struct Exception {
 }
 
 impl Definition {
+    pub fn has_rule(&self, id: &str) -> bool {
+        self.rules.iter().any(|rule| rule.id == id)
+    }
+
     /// Fills in whatever this definition leaves out.
     pub fn inherit(
         mut self,
@@ -264,7 +268,7 @@ impl Definition {
         removed_rules: &[String],
     ) -> Result<Self, DefinitionError> {
         for id in removed_rules {
-            if !parent.rules.iter().any(|rule| rule.id == *id) {
+            if !parent.has_rule(id) {
                 return Err(DefinitionError::new(format!(
                     "rule `{id}` cannot be removed because `{}` does not have it",
                     parent.id
