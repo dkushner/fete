@@ -4,12 +4,16 @@ use jiff::{SignedDuration, ZonedDateTime};
 
 use crate::{Days, LookupError, Schedule};
 
+/// A piece of open time.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Slot {
+    /// When the slot starts.
     pub start: ZonedDateTime,
+    /// When the slot ends.
     pub end: ZonedDateTime,
 }
 
+/// Iterator over slots, returned by [`ScheduleExt::slots`](crate::ScheduleExt::slots).
 #[derive(Debug)]
 pub struct Slots<'a, S: ?Sized> {
     days: Days<'a, S>,

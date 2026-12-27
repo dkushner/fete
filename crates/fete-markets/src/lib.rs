@@ -12,9 +12,32 @@
 //! assert_eq!(tokyo.next_open_day(date(2026, 4, 28)).unwrap(), date(2026, 4, 30));
 //! ```
 //!
+//! Some calendars split the day into kinds of time. New York counts only
+//! `regular` time as open, but [`Day::spans`](fete::Day::spans) also returns its
+//! `pre` and `post` spans.
+//!
+//! ```
+//! use fete::Schedule;
+//! use jiff::civil::date;
+//!
+//! let day = fete_markets::new_york().day(date(2026, 11, 27)).unwrap();
+//! let kinds: Vec<&str> = day.spans().iter().map(|span| span.kind()).collect();
+//! assert_eq!(kinds, ["pre", "regular", "post"]);
+//!
+//! let regular = day.main_spans().next().unwrap();
+//! assert_eq!(regular.end().strftime("%H:%M").to_string(), "13:00");
+//! assert_eq!(day.reason(), Some("black-friday"));
+//! ```
+//!
+//! The page of each calendar shows its definition, with its aliases, hours and
+//! rules. A calendar that extends another lists only what differs. See the
+//! [`fete`] docs for the questions a calendar can answer.
+//!
 //! Dates and hours follow the Python packages `pandas_market_calendars` and
 //! `exchange_calendars`. Markets that announce their holidays year by year
 //! return an error for dates after the last one known, usually the end of 2027.
+
+#![warn(missing_docs)]
 
 use std::{collections::HashMap, sync::LazyLock};
 
@@ -24,6 +47,12 @@ macro_rules! calendars {
     ($($(#[$doc:meta])* $name:ident: $file:literal $(extends $parent:ident)?,)*) => {
         $(
             $(#[$doc])*
+            ///
+            /// # Definition
+            ///
+            /// ```yaml
+            #[doc = include_str!(concat!("../calendars/", $file))]
+            /// ```
             pub fn $name() -> Calendar {
                 static CALENDAR: LazyLock<Calendar> = LazyLock::new(|| {
                     load(include_str!(concat!("../calendars/", $file)), &[$($parent)?])

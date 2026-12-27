@@ -10,7 +10,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "fete"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "jiff",
  "serde",
@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "fete-holidays"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "fete",
  "jiff",
@@ -27,7 +27,7 @@ dependencies = [
 
 [[package]]
 name = "fete-markets"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "fete",
  "jiff",

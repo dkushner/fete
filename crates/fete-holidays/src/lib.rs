@@ -39,7 +39,13 @@
 //! assert!(!shop.is_open_on(date(2026, 7, 4)).unwrap());
 //! ```
 //!
-//! One-off holidays are rules too, so they can be removed by id.
+//! One-off holidays are rules too, so they can be removed by id. The page of each
+//! calendar shows its definition, including rule ids. A calendar that extends
+//! another lists only what differs.
+//!
+//! See the [`fete`] docs for the questions a calendar can answer.
+
+#![warn(missing_docs)]
 
 use std::sync::LazyLock;
 
@@ -49,6 +55,12 @@ macro_rules! calendars {
     ($($(#[$doc:meta])* $name:ident: $file:literal $(extends $parent:ident)?,)*) => {
         $(
             $(#[$doc])*
+            ///
+            /// # Definition
+            ///
+            /// ```yaml
+            #[doc = include_str!(concat!("../calendars/", $file))]
+            /// ```
             pub fn $name() -> Calendar {
                 static CALENDAR: LazyLock<Calendar> = LazyLock::new(|| {
                     load(include_str!(concat!("../calendars/", $file)), &[$($parent)?])
