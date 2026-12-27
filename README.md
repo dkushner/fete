@@ -1,11 +1,11 @@
 # fete
 
-Fete answers questions about when something is open. You describe a weekly
+Fete lets you define complex schedules and ask questions about them. You describe a weekly
 pattern, the hours, and the days that break the pattern. Fete then tells you
 which days are open, during which hours, and why.
 
-It suits shops, schools, clinics, offices, exchanges and anything else that
-keeps a schedule. Calendars can be written in Rust or loaded from YAML.
+It suits businesses, schools, stock exchanges and anything else that
+keeps a schedule. Calendars can be written directly in Rust or loaded from YAML.
 
 ## Install
 
