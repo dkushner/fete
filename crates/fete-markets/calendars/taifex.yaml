@@ -1,0 +1,19 @@
+fete: 1
+extends: tw.twse
+id: tw.taifex
+name: Taiwan Futures Exchange
+aliases: [TAIFEX, XTAF, TAIFEX_TX]
+
+hours:
+  default:
+    - through: 2017-05-15
+      spans: [{ kind: regular, start: "08:45", end: "13:45" }]
+    - from: 2017-05-16
+      spans:
+        - { kind: night,   opens: previous_open_day, start: "15:00", end: "05:00" }
+        - { kind: regular, start: "08:45", end: "13:45" }
+  day-only:
+    - spans: [{ kind: regular, start: "08:45", end: "13:45" }]
+
+exceptions:
+  - { date: [2017-06-05, 2017-10-02, 2018-04-02, 2018-07-11, 2018-12-24], name: No night session, effect: { hours: day-only } }

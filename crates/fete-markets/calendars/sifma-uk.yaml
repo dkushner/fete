@@ -1,0 +1,39 @@
+fete: 1
+id: uk.sifma
+name: SIFMA UK bond market
+aliases: [SIFMAUK, SIFMA_UK, Capital_Markets_UK, Financial_Markets_UK, Bond_Markets_UK]
+time_zone: Europe/London
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:00", end: "17:00" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr, date: { month: 1, weekday: mon, nth: 3 }, effect: closed }
+  - { id: presidents,            date: { month: 2, weekday: mon, nth: 3 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,         date: { easter: western, days: 1 }, effect: closed }
+  - { id: may-day,               date: { month: 5, weekday: mon, nth: 1 }, when: { except_years: [2020] }, effect: closed }
+  - { id: memorial,              date: { month: 5, weekday: mon, nth: -1 }, effect: closed }
+  - { id: juneteenth,            date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2022-06-19 }, effect: closed }
+  - { id: independence,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: summer,                date: { month: 8, weekday: mon, nth: -1 }, effect: closed }
+  - { id: labor,                 date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: columbus,              date: { month: 10, weekday: mon, nth: 2 }, effect: closed }
+  - { id: veterans,              date: { month: 11, day: 11 }, observe: { sun: 1 }, effect: closed }
+  - { id: thanksgiving,          date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: friday-christmas-eve,  date: { month: 12, day: 24 }, when: { weekdays: [fri] }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sat: 2, sun: 2 }, effect: closed }
+  - { id: boxing,                date: { month: 12, day: 26 }, observe: { sat: 2, sun: 2 }, effect: closed }
+
+exceptions:
+  - { date: 2020-05-08, name: May Day, effect: closed }
+  - { date: 2022-06-02, name: Spring Bank, effect: closed }
+  - { date: 2022-06-03, name: Platinum Jubilee, effect: closed }
+  - { date: 2022-09-19, name: State Funeral, effect: closed }
+  - { date: 2023-05-08, name: Coronation, effect: closed }

@@ -1,0 +1,40 @@
+fete: 1
+id: bm.bsx
+name: Bermuda Stock Exchange
+aliases: [XBDA]
+time_zone: Atlantic/Bermuda
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "16:30" }]
+  early:
+    - spans: [{ kind: regular, start: "09:00", end: "14:00" }]
+
+rules:
+  - { id: new-year,            date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: good-friday,         date: { easter: western, days: -2 }, effect: closed }
+  - { id: bermuda,             date: { month: 5, day: 31 }, observe: { mon: -7, tue: -7, wed: -7, thu: -7, fri: -7, sat: -5, sun: -6 }, when: { through: 2017-12-31 }, effect: closed }
+  - { id: bermuda-2,           date: { month: 5, day: 31 }, observe: { mon: -3, tue: -4, wed: -5, thu: -6, fri: -7, sat: -8, sun: -2 }, when: { from: 2018-01-01, through: 2025-12-31 }, effect: closed }
+  - { id: bermuda-3,           date: { month: 5, day: 31 }, observe: { mon: -3, sun: -9 }, when: { from: 2026-01-01 }, effect: closed }
+  - { id: national-heroes,     date: { month: 6, weekday: mon, nth: 3 }, when: { from: 2018-01-01 }, effect: closed }
+  - { id: queens-birthday,     date: { month: 6, day: 1 }, observe: { tue: 13, wed: 12, thu: 11, fri: 10, sat: 9, sun: 15 }, when: { through: 2008-12-31 }, effect: closed }
+  - { id: anchor-emancipation, date: { month: 7, weekday: mon, nth: -1 }, effect: none }
+  - { id: emancipation,        date: { rule: anchor-emancipation, days: 3 }, effect: closed }
+  - { id: before-mary-prince,  date: { month: 8, weekday: mon, nth: 1 }, effect: none }
+  - { id: mary-prince,         date: { rule: before-mary-prince, days: -3 }, effect: closed }
+  - { id: labour,              date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: remembrance,         date: { month: 11, day: 11 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: christmas,           date: { month: 12, day: 25 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: boxing,              date: { month: 12, day: 26 }, observe: { mon: 1, sat: 2, sun: 2 }, effect: closed }
+  - { id: christmas-eve,       date: { month: 12, day: 24 }, observe: { sat: -1, sun: -2 }, effect: { hours: early } }
+
+exceptions:
+  - { date: 2007-01-05, effect: closed }
+  - { date: 2019-11-04, effect: closed }
+  - { date: 2021-10-18, effect: closed }
+  - { date: 2022-09-19, effect: closed }
+  - { date: 2023-05-08, effect: closed }

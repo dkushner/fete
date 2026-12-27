@@ -1,0 +1,37 @@
+fete: 1
+id: se.nasdaq
+name: Nasdaq Stockholm
+aliases: [XSTO]
+time_zone: Europe/Stockholm
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:30" }]
+  early:
+    - spans: [{ kind: regular, start: "09:00", end: "13:00" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, effect: closed }
+  - { id: epiphany,              date: { month: 1, day: 6 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,         date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,                date: { month: 5, day: 1 }, effect: closed }
+  - { id: ascension,             date: { easter: western, days: 39 }, effect: closed }
+  - { id: whit-monday,           date: { easter: western, days: 50 }, when: { through: 2005-01-01 }, effect: closed }
+  - { id: sweden-national,       date: { month: 6, day: 6 }, when: { from: 2004-01-01 }, effect: closed }
+  - { id: before-midsummer-eve,  date: { month: 6, weekday: mon, nth: 4 }, effect: none }
+  - { id: midsummer-eve,         date: { rule: before-midsummer-eve, days: -3 }, effect: closed }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,                date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,          date: { month: 12, day: 31 }, effect: closed }
+  - { id: day-before-epiphany,   date: { month: 1, day: 5 }, effect: { hours: early } }
+  - { id: maundy-thursday,       date: { easter: western, days: -3 }, effect: { hours: early } }
+  - { id: day-before-labour,     date: { month: 4, day: 30 }, effect: { hours: early } }
+  - { id: day-before-ascension,  date: { easter: western, days: 38 }, effect: { hours: early } }
+  - { id: before-all-saints-eve, date: { month: 11, weekday: sun, nth: 1 }, effect: none }
+  - { id: all-saints-eve,        date: { rule: before-all-saints-eve, days: -2 }, effect: { hours: early } }

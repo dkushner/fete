@@ -1,0 +1,31 @@
+fete: 1
+extends: us.nyse
+id: us.nyse.arca
+name: NYSE Arca
+aliases: [NYSE_Arca, ARCA, ARCX]
+
+hours:
+  default:
+    - through: 2026-12-06
+      spans:
+        - { kind: pre,     start: "04:00", end: "09:30" }
+        - { kind: regular, start: "09:30", end: "16:00" }
+        - { kind: post,    start: "16:00", end: "20:00" }
+    - from: 2026-12-07
+      spans:
+        - { kind: night,   opens: day_before, start: "21:00", end: "04:00" }
+        - { kind: pre,     start: "04:00", end: "09:30" }
+        - { kind: regular, start: "09:30", end: "16:00" }
+        - { kind: post,    start: "16:00", end: "20:00" }
+  early:
+    - through: 2026-12-06
+      spans:
+        - { kind: pre,     start: "04:00", end: "09:30" }
+        - { kind: regular, start: "09:30", end: "13:00" }
+        - { kind: post,    start: "13:00", end: "17:00" }
+    - from: 2026-12-07
+      spans:
+        - { kind: night,   opens: day_before, start: "21:00", end: "04:00" }
+        - { kind: pre,     start: "04:00", end: "09:30" }
+        - { kind: regular, start: "09:30", end: "13:00" }
+        - { kind: post,    start: "13:00", end: "17:00" }

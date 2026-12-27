@@ -1,0 +1,112 @@
+fete: 1
+id: cl.bcs
+name: Santiago Stock Exchange
+aliases: [XSGO]
+time_zone: America/Santiago
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - { through: 2000-02-27, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2000-02-28, through: 2000-10-29, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2000-10-30, through: 2001-02-25, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2001-02-26, through: 2001-10-28, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2001-10-29, through: 2002-02-24, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2002-02-25, through: 2002-11-03, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2002-11-04, through: 2003-03-02, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2003-03-03, through: 2003-11-02, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2003-11-03, through: 2004-02-29, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2004-03-01, through: 2004-10-31, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2004-11-01, through: 2005-02-27, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2005-02-28, through: 2005-10-30, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2005-10-31, through: 2006-02-26, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2006-02-27, through: 2006-10-29, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2006-10-30, through: 2007-02-25, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2007-02-26, through: 2007-10-28, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2007-10-29, through: 2008-03-02, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2008-03-03, through: 2008-11-02, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2008-11-03, through: 2009-03-01, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2009-03-02, through: 2009-11-01, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2009-11-02, through: 2010-02-28, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2010-03-01, through: 2010-10-31, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2010-11-01, through: 2011-02-27, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2011-02-28, through: 2011-10-30, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2011-10-31, through: 2012-02-26, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2012-02-27, through: 2012-11-04, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2012-11-05, through: 2013-02-24, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2013-02-25, through: 2013-11-03, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2013-11-04, through: 2014-03-02, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2014-03-03, through: 2014-11-02, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2014-11-03, through: 2015-03-01, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2015-03-02, through: 2015-11-01, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2015-11-02, through: 2016-02-28, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2016-02-29, through: 2016-10-30, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2016-10-31, through: 2017-02-26, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2017-02-27, through: 2017-10-29, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2017-10-30, through: 2018-02-25, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2018-02-26, through: 2018-11-04, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2018-11-05, through: 2019-02-24, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2019-02-25, through: 2019-11-03, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2019-11-04, through: 2020-03-01, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2020-03-02, through: 2020-11-01, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2020-11-02, through: 2021-02-28, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2021-03-01, through: 2021-10-31, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2021-11-01, through: 2022-02-27, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2022-02-28, through: 2022-10-30, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2022-10-31, through: 2023-02-26, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2023-02-27, through: 2023-10-29, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2023-10-30, through: 2024-02-25, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2024-02-26, through: 2024-11-03, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2024-11-04, through: 2025-03-02, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2025-03-03, through: 2025-11-02, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2025-11-03, through: 2026-03-01, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2026-03-02, through: 2026-11-01, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2026-11-02, through: 2027-02-28, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+    - { from: 2027-03-01, through: 2027-10-31, spans: [{ kind: regular, start: "09:30", end: "16:00" }] }
+    - { from: 2027-11-01, spans: [{ kind: regular, start: "09:30", end: "17:00" }] }
+  until-1230:
+    - spans: [{ kind: regular, start: "09:30", end: "12:30" }]
+  until-1330:
+    - spans: [{ kind: regular, start: "09:30", end: "13:30" }]
+  until-1700:
+    - spans: [{ kind: regular, start: "09:30", end: "17:00" }]
+  until-1600:
+    - spans: [{ kind: regular, start: "09:30", end: "16:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: monday-prior-to-corpus-christi, date: { easter: western, days: 57 }, when: { through: 2008-01-01 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: navy,                     date: { month: 5, day: 21 }, effect: closed }
+  - { id: national-day-of-indigenous-peoples, date: { month: 6, day: 19 }, observe: { mon: 2, wed: 1, thu: 1, sat: 2, sun: 2 }, when: { from: 2021-01-01, weekdays: [mon, wed, thu, sat, sun] }, effect: closed }
+  - { id: saint-peter-and-saint-paul, date: { month: 6, day: 29 }, observe: { tue: -1, wed: -2, thu: -3, fri: 3 }, effect: closed }
+  - { id: our-lady-of-mount-carmel, date: { month: 7, day: 16 }, when: { from: 2008-01-01 }, effect: closed }
+  - { id: assumption,               date: { month: 8, day: 15 }, effect: closed }
+  - { id: public-holiday-preceding-a-tuesday-independence, date: { month: 9, day: 17 }, when: { from: 2003-01-01, weekdays: [mon] }, effect: closed }
+  - { id: independence,             date: { month: 9, day: 18 }, effect: closed }
+  - { id: army,                     date: { month: 9, day: 19 }, effect: closed }
+  - { id: public-holiday-following-a-thursday-army, date: { month: 9, day: 20 }, when: { from: 2003-01-01, weekdays: [fri] }, effect: closed }
+  - { id: dia-de-la-raza,           date: { month: 10, day: 12 }, observe: { tue: -1, wed: -2, thu: -3, fri: 3 }, effect: closed }
+  - { id: evangelical-church,       date: { month: 10, day: 31 }, observe: { tue: -4, wed: 2 }, when: { from: 2008-01-01 }, effect: closed }
+  - { id: all-saints,               date: { month: 11, day: 1 }, effect: closed }
+  - { id: immaculate-conception,    date: { month: 12, day: 8 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, effect: { hours: until-1230 } }
+  - { id: day-before,               date: { month: 12, day: 30 }, effect: { hours: until-1230 } }
+  - { id: maundy-thursday,          date: { easter: western, days: -3 }, effect: { hours: until-1330 } }
+  - { id: day-before-independence,  date: { month: 9, day: 17 }, when: { through: 2009-12-31, weekdays: [tue, wed, thu, fri] }, effect: { hours: until-1330 } }
+  - { id: day-before-independence-2, date: { month: 9, day: 17 }, when: { from: 2010-01-01, through: 2020-12-31, weekdays: [tue, wed, thu] }, effect: { hours: until-1330 } }
+  - { id: day-before-independence-3, date: { month: 9, day: 17 }, when: { from: 2021-01-01 }, effect: { hours: until-1330 } }
+
+exceptions:
+  - { date: [2000-02-28, 2000-02-29, 2001-02-26, 2001-02-27, 2001-02-28, 2002-02-25, 2002-02-26, 2002-02-27, 2002-02-28, 2005-02-28, 2006-02-27, 2006-02-28, 2007-02-26, 2007-02-27, 2007-02-28, 2011-02-28, 2012-02-27, 2012-02-28, 2012-02-29, 2013-02-25, 2013-02-26, 2013-02-27, 2013-02-28, 2016-02-29, 2017-02-27, 2017-02-28, 2018-02-26, 2018-02-27, 2018-02-28, 2019-02-25, 2019-02-26, 2019-02-27, 2019-02-28, 2022-02-28, 2023-02-27, 2023-02-28, 2024-02-26, 2024-02-27, 2024-02-28, 2024-02-29], effect: { hours: until-1700 } }
+  - { date: [2000-10-30, 2000-10-31, 2001-10-29, 2001-10-30, 2001-10-31, 2005-10-31, 2006-10-30, 2006-10-31, 2007-10-29, 2007-10-30, 2007-10-31, 2017-10-30, 2017-10-31, 2023-10-30, 2023-10-31], effect: { hours: until-1600 } }
+  - { date: [2010-09-17, 2010-09-20], effect: closed }
+  - { date: [2017-01-02, 2017-04-19], effect: closed }
+  - { date: 2018-01-16, effect: closed }
+  - { date: 2022-09-16, effect: closed }

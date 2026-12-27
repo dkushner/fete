@@ -1,0 +1,110 @@
+fete: 1
+id: us.cme.globex.energy-and-metals
+name: CME Globex energy and metals
+aliases:
+  - CMEGlobex_EnergyAndMetals
+  - CMEGlobex_Energy
+  - CMEGlobex_CrudeAndRefined
+  - CMEGlobex_NYHarbor
+  - CMEGlobex_HO
+  - HO
+  - CMEGlobex_Crude
+  - CMEGlobex_CL
+  - CL
+  - CMEGlobex_Gas
+  - CMEGlobex_RB
+  - RB
+  - CMEGlobex_MicroCrude
+  - CMEGlobex_MCL
+  - MCL
+  - CMEGlobex_NatGas
+  - CMEGlobex_NG
+  - NG
+  - CMEGlobex_Dutch_NatGas
+  - CMEGlobex_TTF
+  - TTF
+  - CMEGlobex_LastDay_NatGas
+  - CMEGlobex_NN
+  - NN
+  - CMEGlobex_CarbonOffset
+  - CMEGlobex_CGO
+  - CGO
+  - C-GEO
+  - CMEGlobex_NGO
+  - NGO
+  - CMEGlobex_GEO
+  - GEO
+  - CMEGlobex_Metals
+  - CMEGlobex_PreciousMetals
+  - CMEGlobex_Gold
+  - CMEGlobex_GC
+  - GC
+  - CMEGlobex_Silver
+  - CMEGlobex_SI
+  - SI
+  - CMEGlobex_Platinum
+  - CMEGlobex_PL
+  - PL
+  - CMEGlobex_BaseMetals
+  - CMEGlobex_Copper
+  - CMEGlobex_HG
+  - HG
+  - CMEGlobex_Aluminum
+  - CMEGlobex_ALI
+  - ALI
+  - CMEGlobex_QC
+  - QC
+  - CMEGlobex_FerrousMetals
+  - CMEGlobex_HRC
+  - HRC
+  - CMEGlobex_BUS
+  - BUS
+  - CMEGlobex_TIO
+  - TIO
+time_zone: America/Chicago
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "16:00" }]
+  until-1200:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:00" }]
+  until-1245:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:45" }]
+  until-1330:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "13:30" }]
+  until-1345:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "13:45" }]
+  until-1515:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "15:15" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr,    date: { month: 1, weekday: mon, nth: 3 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: presidents,               date: { month: 2, weekday: mon, nth: 3 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: memorial,                 date: { month: 5, weekday: mon, nth: -1 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: independence,             date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: labor,                    date: { month: 9, weekday: mon, nth: 1 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: thanksgiving,             date: { month: 11, weekday: thu, nth: 4 }, when: { through: 2021-12-31 }, effect: { hours: until-1200 } }
+  - { id: thanksgiving-date,        date: { month: 11, weekday: thu, nth: 4 }, effect: none }
+  - { id: black-friday,             date: { rule: thanksgiving-date, days: 1 }, when: { through: 2023-12-31 }, effect: { hours: until-1245 } }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: until-1245 } }
+  - { id: martin-luther-king-jr-2,  date: { month: 1, weekday: mon, nth: 3 }, when: { from: 2022-01-01 }, effect: { hours: until-1330 } }
+  - { id: presidents-2,             date: { month: 2, weekday: mon, nth: 3 }, when: { from: 2022-01-01 }, effect: { hours: until-1330 } }
+  - { id: memorial-2,               date: { month: 5, weekday: mon, nth: -1 }, when: { from: 2022-01-01 }, effect: { hours: until-1330 } }
+  - { id: juneteenth,               date: { month: 6, day: 19 }, observe: { sun: 1 }, when: { from: 2022-06-19, through: 2025-12-31 }, effect: { hours: until-1330 } }
+  - { id: juneteenth-2,                date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2027-01-01 }, effect: { hours: until-1330 } }
+  - { id: independence-2,           date: { month: 7, day: 4 }, when: { from: 2022-01-01, through: 2024-12-31 }, effect: { hours: until-1330 } }
+  - { id: independence-3,           date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, when: { from: 2027-01-01 }, effect: { hours: until-1330 } }
+  - { id: labor-2,                  date: { month: 9, weekday: mon, nth: 1 }, when: { from: 2022-01-01 }, effect: { hours: until-1330 } }
+  - { id: thanksgiving-2,           date: { month: 11, weekday: thu, nth: 4 }, when: { from: 2022-01-01 }, effect: { hours: until-1330 } }
+  - { id: black-friday-2,           date: { rule: thanksgiving-date, days: 1 }, when: { from: 2024-01-01 }, effect: { hours: until-1345 } }
+
+exceptions:
+  - { date: 2010-12-31, effect: { hours: until-1515 } }
+  - { date: [2025-07-04, 2026-06-19, 2026-07-03], effect: { hours: until-1200 } }

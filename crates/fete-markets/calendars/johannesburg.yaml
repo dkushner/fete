@@ -1,0 +1,37 @@
+fete: 1
+id: za.jse
+name: Johannesburg Stock Exchange
+aliases: [XJSE]
+time_zone: Africa/Johannesburg
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:00" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: human-rights,          date: { month: 3, day: 21 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: family,                date: { easter: western, days: 1 }, effect: closed }
+  - { id: freedom,               date: { month: 4, day: 27 }, observe: { sun: 1 }, effect: closed }
+  - { id: workers,               date: { month: 5, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: youth,                 date: { month: 6, day: 16 }, observe: { sun: 1 }, effect: closed }
+  - { id: national-women,        date: { month: 8, day: 9 }, observe: { sun: 1 }, effect: closed }
+  - { id: heritage,              date: { month: 9, day: 24 }, observe: { sun: 1 }, effect: closed }
+  - { id: day-of-reconciliation, date: { month: 12, day: 16 }, observe: { sun: 1 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sun: 1 }, effect: closed }
+  - { id: day-of-goodwill,       date: { month: 12, day: 26 }, observe: { sun: 1 }, effect: closed }
+
+exceptions:
+  - { date: 2004-04-14, effect: closed }
+  - { date: 2006-03-01, effect: closed }
+  - { date: 2008-05-02, effect: closed }
+  - { date: 2009-04-22, effect: closed }
+  - { date: [2011-05-18, 2011-12-27], effect: closed }
+  - { date: 2014-05-07, effect: closed }
+  - { date: [2016-08-03, 2016-12-27], effect: closed }
+  - { date: 2019-05-08, effect: closed }

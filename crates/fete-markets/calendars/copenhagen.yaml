@@ -1,0 +1,28 @@
+fete: 1
+id: dk.nasdaq
+name: Nasdaq Copenhagen
+aliases: [XCSE]
+time_zone: Europe/Copenhagen
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:00" }]
+
+rules:
+  - { id: new-year,        date: { month: 1, day: 1 }, effect: closed }
+  - { id: maundy-thursday, date: { easter: western, days: -3 }, effect: closed }
+  - { id: good-friday,     date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,   date: { easter: western, days: 1 }, effect: closed }
+  - { id: general-prayer,  date: { easter: western, days: 26 }, when: { through: 2024-01-01 }, effect: closed }
+  - { id: ascension,       date: { easter: western, days: 39 }, effect: closed }
+  - { id: bank,            date: { easter: western, days: 40 }, when: { from: 2009-01-01 }, effect: closed }
+  - { id: whit-monday,     date: { easter: western, days: 50 }, effect: closed }
+  - { id: constitution,    date: { month: 6, day: 5 }, effect: closed }
+  - { id: christmas-eve,   date: { month: 12, day: 24 }, effect: closed }
+  - { id: christmas,       date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,          date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,    date: { month: 12, day: 31 }, effect: closed }

@@ -1,0 +1,27 @@
+fete: 1
+extends: cn.shfe
+id: cn.dce.night
+name: Dalian Commodity Exchange with night session
+aliases: [DCE_Night, DCE_A, DCE_M, DCE_Y, DCE_P, DCE_C, DCE_I, DCE_J, DCE_JM, DCE_L, DCE_V, DCE_PP, DCE_EG, DCE_EB, DCE_PG]
+
+hours:
+  default:
+    - through: 2014-07-03
+      spans:
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }
+    - from: 2014-07-04
+      spans:
+        - { kind: night,   opens: previous_week_day, start: "21:00", end: "23:00" }
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }
+  day-only:
+    - spans:
+        - { kind: regular, start: "09:00", end: "10:15" }
+        - { kind: regular, start: "10:30", end: "11:30" }
+        - { kind: regular, start: "13:30", end: "15:00" }
+
+exceptions:
+  - { date: { from: 2020-02-03, through: 2020-05-06 }, name: Night trading suspended, effect: { hours: day-only } }

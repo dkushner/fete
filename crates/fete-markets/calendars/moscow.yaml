@@ -1,0 +1,58 @@
+fete: 1
+id: ru.moex
+name: Moscow Exchange
+aliases: [XMOS]
+time_zone: Europe/Moscow
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "10:00", end: "18:45" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, when: { through: 2021-12-31 }, effect: closed }
+  - { id: new-year-2,               date: { month: 1, day: 1 }, observe: { sun: 1 }, when: { from: 2022-01-01 }, effect: closed }
+  - { id: new-year-3,               date: { month: 1, day: 2 }, observe: { sat: 2, sun: 1 }, when: { through: 2015-12-31 }, effect: closed }
+  - { id: new-year-4,               date: { month: 1, day: 2 }, when: { from: 2016-01-01, through: 2026-12-31 }, effect: closed }
+  - { id: new-year-5,               date: { month: 1, day: 2 }, observe: { sat: 2 }, when: { from: 2027-01-01 }, effect: closed }
+  - { id: new-year-6,               date: { month: 1, day: 3 }, when: { from: 2005-01-01, through: 2012-01-01 }, effect: closed }
+  - { id: new-year-7,               date: { month: 1, day: 4 }, when: { from: 2005-01-01, through: 2012-01-01 }, effect: closed }
+  - { id: new-year-8,               date: { month: 1, day: 5 }, when: { from: 2005-01-01, through: 2012-01-01 }, effect: closed }
+  - { id: new-year-9,               date: { month: 1, day: 6 }, when: { from: 2005-01-01, through: 2012-01-01 }, effect: closed }
+  - { id: orthodox-christmas,       date: { month: 1, day: 7 }, observe: { sat: 2, sun: 1 }, when: { through: 2011-12-31 }, effect: closed }
+  - { id: orthodox-christmas-2,     date: { month: 1, day: 7 }, observe: { sun: 1 }, when: { from: 2012-01-01, through: 2023-12-31 }, effect: closed }
+  - { id: orthodox-christmas-3,     date: { month: 1, day: 7 }, when: { from: 2024-01-01 }, effect: closed }
+  - { id: defender-of-the-fatherland, date: { month: 2, day: 23 }, observe: { sat: 2, sun: 1 }, when: { through: 2012-12-31 }, effect: closed }
+  - { id: defender-of-the-fatherland-2, date: { month: 2, day: 23 }, when: { from: 2013-01-01, through: 2019-12-31 }, effect: closed }
+  - { id: defender-of-the-fatherland-3, date: { month: 2, day: 23 }, observe: { sun: 1 }, when: { from: 2020-01-01 }, effect: closed }
+  - { id: women,                    date: { month: 3, day: 8 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: victory,                  date: { month: 5, day: 9 }, observe: { sat: 2, sun: 1 }, when: { through: 2020-12-31 }, effect: closed }
+  - { id: victory-2,                date: { month: 5, day: 9 }, observe: { sat: 2 }, when: { from: 2021-01-01, through: 2026-12-31 }, effect: closed }
+  - { id: victory-3,                date: { month: 5, day: 9 }, observe: { sun: 1 }, when: { from: 2027-01-01 }, effect: closed }
+  - { id: day-of-russia,            date: { month: 6, day: 12 }, observe: { sat: 2, sun: 1 }, when: { through: 2020-12-31 }, effect: closed }
+  - { id: day-of-russia-2,          date: { month: 6, day: 12 }, observe: { sun: 1 }, when: { from: 2021-01-01, through: 2026-12-31 }, effect: closed }
+  - { id: day-of-russia-3,          date: { month: 6, day: 12 }, observe: { sat: 2 }, when: { from: 2027-01-01 }, effect: closed }
+  - { id: unity,                    date: { month: 11, day: 4 }, observe: { sat: 2, sun: 1 }, when: { from: 2005-01-01, through: 2022-12-31 }, effect: closed }
+  - { id: unity-2,                  date: { month: 11, day: 4 }, when: { from: 2023-01-01 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, observe: { sat: 2, sun: 1 }, when: { through: 2007-12-31 }, effect: closed }
+  - { id: new-year-eve-2,           date: { month: 12, day: 31 }, observe: { sat: 2 }, when: { from: 2008-01-01, through: 2013-12-31, weekdays: [mon, tue, fri, sat] }, effect: closed }
+  - { id: new-year-eve-3,           date: { month: 12, day: 31 }, observe: { sat: 2, sun: 1 }, when: { from: 2014-01-01 }, effect: closed }
+
+exceptions:
+  - { date: [2002-05-02, 2002-05-03, 2003-05-02, 2004-05-04, 2007-04-30, 2008-05-02, 2012-04-30, 2015-05-04, 2016-05-03, 2022-05-03], name: Labour day extensions, effect: closed }
+  - { date: [2002-05-10, 2005-05-10, 2006-05-08, 2017-05-08, 2022-05-10], name: Victory day extensions, effect: closed }
+  - { date: [2002-11-07, 2002-11-08, 2002-12-12, 2002-12-13], effect: closed }
+  - { date: [2003-01-03, 2013-01-03, 2013-01-04, 2014-01-03], name: New years extensions, effect: closed }
+  - { date: [2003-01-06, 2005-01-10, 2008-01-08, 2009-01-08, 2009-01-09, 2010-01-08, 2011-01-10, 2016-01-08], name: Orthodox christmas extensions, effect: closed }
+  - { date: [2003-06-13, 2007-06-11, 2008-06-13, 2012-06-11, 2014-06-13], name: Day of russia extensions, effect: closed }
+  - { date: [2003-11-07, 2003-12-12], effect: closed }
+  - { date: [2004-11-08, 2004-12-13], effect: closed }
+  - { date: [2005-03-07, 2011-03-07, 2012-03-09, 2022-03-07], name: Womens day extensions, effect: closed }
+  - { date: [2006-02-24, 2010-02-22], name: Defender of the fatherland extensions, effect: closed }
+  - { date: [2008-09-18, 2008-10-10, 2008-10-27], effect: closed }
+  - { date: [2008-11-03, 2010-11-05], name: Unity day extensions, effect: closed }
+  - { date: [2020-06-24, 2020-07-01], effect: closed }

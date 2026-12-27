@@ -1,0 +1,25 @@
+fete: 1
+id: ae.dfm
+name: Dubai Financial Market
+aliases: [XDFM]
+time_zone: Asia/Dubai
+covers: { from: 2022-01-03, through: 2026-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "10:00", end: "15:00" }]
+
+rules:
+  - { id: new-year,       date: { month: 1, day: 1 }, effect: closed }
+  - { id: uae-national,   date: { month: 12, day: 2 }, effect: closed }
+  - { id: uae-national-2, date: { month: 12, day: 3 }, effect: closed }
+
+exceptions:
+  - { date: [2022-05-02, 2022-05-03, 2022-07-11, 2022-12-01], effect: closed }
+  - { date: [2023-04-20, 2023-04-21, 2023-06-27, 2023-06-28, 2023-06-29, 2023-07-19, 2023-09-27, 2023-12-01], effect: closed }
+  - { date: [2024-04-10, 2024-04-11, 2024-04-12, 2024-06-17, 2024-06-18, 2024-06-19], effect: closed }
+  - { date: [2025-03-31, 2025-04-01, 2025-06-05, 2025-06-06, 2025-06-26, 2025-09-04], effect: closed }
+  - { date: [2026-03-19, 2026-03-20, 2026-05-26, 2026-05-27, 2026-05-28, 2026-05-29, 2026-06-16, 2026-08-25], effect: closed }

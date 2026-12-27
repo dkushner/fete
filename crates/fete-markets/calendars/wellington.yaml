@@ -1,0 +1,40 @@
+fete: 1
+id: nz.nzx
+name: New Zealand Exchange
+aliases: [XNZE]
+time_zone: Pacific/Auckland
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "10:00", end: "16:45" }]
+  early:
+    - spans: [{ kind: regular, start: "10:00", end: "12:45" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: day-after-new-year,       date: { month: 1, day: 2 }, observe: { mon: 1, sat: 2, sun: 2 }, effect: closed }
+  - { id: waitangi,                 date: { month: 2, day: 6 }, when: { through: 2015-01-01 }, effect: closed }
+  - { id: waitangi-2,               date: { month: 2, day: 6 }, observe: { sat: 2, sun: 1 }, when: { from: 2015-01-01 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: anzac,                    date: { month: 4, day: 25 }, when: { through: 2015-01-01 }, effect: closed }
+  - { id: anzac-2,                  date: { month: 4, day: 25 }, observe: { sat: 2, sun: 1 }, when: { from: 2015-01-01 }, effect: closed }
+  - { id: queen-birthday,           date: { month: 6, weekday: mon, nth: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 10, weekday: mon, nth: 4 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: boxing,                   date: { month: 12, day: 26 }, observe: { mon: 1, sat: 2, sun: 2 }, effect: closed }
+  - { id: business-day-prior-to-christmas, date: { month: 12, day: 25 }, observe: { mon: -3, tue: -1, wed: -1, thu: -1, fri: -1, sat: -1, sun: -2 }, when: { from: 2011-01-01 }, effect: { hours: early } }
+  - { id: business-day-prior-to-new-year, date: { dates: [2011-12-30, 2012-12-31, 2013-12-31, 2014-12-31, 2015-12-31, 2016-12-30, 2017-12-29, 2018-12-31, 2019-12-31, 2020-12-31, 2021-12-31, 2022-12-30, 2023-12-29, 2024-12-31, 2025-12-31, 2026-12-31, 2027-12-31] }, effect: { hours: early } }
+
+exceptions:
+  - { date: 2022-06-24, effect: closed }
+  - { date: 2022-09-26, name: Queen Mourning, effect: closed }
+  - { date: 2023-07-14, effect: closed }
+  - { date: 2024-06-28, effect: closed }
+  - { date: 2025-06-20, effect: closed }
+  - { date: 2026-07-10, effect: closed }
+  - { date: 2027-06-25, effect: closed }

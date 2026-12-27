@@ -1,0 +1,13 @@
+fete: 1
+extends: us.nyse
+id: us.cboe.index-options
+name: Cboe index options
+aliases: [CBOE_Index_Options]
+time_zone: America/Chicago
+covers: { from: 2004-01-01 }
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "15:15" }]
+  early:
+    - spans: [{ kind: regular, start: "08:30", end: "12:15" }]

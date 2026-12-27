@@ -1,0 +1,6 @@
+fete: 1
+extends: cn.shfe
+id: cn.ine
+name: Shanghai International Energy Exchange, day session
+aliases: [INE, INE_Day, INE_EC]
+covers: { from: 2018-03-26, through: 2027-12-31 }

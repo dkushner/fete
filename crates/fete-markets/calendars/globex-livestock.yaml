@@ -1,0 +1,33 @@
+fete: 1
+id: us.cme.globex.livestock
+name: CME Globex livestock
+aliases:
+  - CMEGlobex_Livestock
+  - CMEGlobex_Live_Cattle
+  - CMEGlobex_Feeder_Cattle
+  - CMEGlobex_Lean_Hog
+  - CMEGlobex_Port_Cutout
+time_zone: America/Chicago
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "13:05" }]
+  early:
+    - spans: [{ kind: regular, start: "08:30", end: "12:05" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr, date: { month: 1, weekday: mon, nth: 3 }, effect: closed }
+  - { id: presidents,            date: { month: 2, weekday: mon, nth: 3 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, effect: closed }
+  - { id: memorial,              date: { month: 5, weekday: mon, nth: -1 }, effect: closed }
+  - { id: independence,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: labor,                 date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: thanksgiving,          date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: black-friday,          date: { rule: thanksgiving, days: 1 }, effect: { hours: early } }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: early } }

@@ -1,0 +1,6 @@
+fete: 1
+extends: cn.sse
+id: cn.cffex
+name: China Financial Futures Exchange, equity index futures
+aliases: [CFFEX, CFFEX_Equity, CFFEX_IF, CFFEX_IH, CFFEX_IC, CFFEX_IM]
+covers: { from: 2010-04-16, through: 2027-12-31 }

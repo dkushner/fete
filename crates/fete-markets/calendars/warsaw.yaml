@@ -1,0 +1,38 @@
+fete: 1
+id: pl.gpw
+name: Warsaw Stock Exchange
+aliases: [XWAR]
+time_zone: Europe/Warsaw
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:00", end: "17:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: epiphany,                 date: { month: 1, day: 6 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: constitution-of-3-may,    date: { month: 5, day: 3 }, effect: closed }
+  - { id: corpus-christi,           date: { easter: western, days: 60 }, effect: closed }
+  - { id: armed-forces,             date: { month: 8, day: 15 }, effect: closed }
+  - { id: all-saints,               date: { month: 11, day: 1 }, effect: closed }
+  - { id: day,                      date: { month: 11, day: 11 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, when: { through: 2009-12-31, weekdays: [mon, tue, wed, thu] }, effect: closed }
+  - { id: christmas-eve-2,          date: { month: 12, day: 24 }, when: { from: 2010-01-01 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,                   date: { month: 12, day: 26 }, effect: closed }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, when: { from: 2011-01-01 }, effect: closed }
+
+exceptions:
+  - { date: 2005-04-08, effect: closed }
+  - { date: 2007-12-31, effect: closed }
+  - { date: 2008-05-02, effect: closed }
+  - { date: 2009-01-02, effect: closed }
+  - { date: 2013-04-16, effect: closed }
+  - { date: [2018-01-02, 2018-11-12], effect: closed }

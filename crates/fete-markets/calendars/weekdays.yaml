@@ -1,0 +1,13 @@
+fete: 1
+id: weekdays
+name: Every weekday, all day
+aliases: ["24/5"]
+time_zone: UTC
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "00:00", end: "24:00" }]

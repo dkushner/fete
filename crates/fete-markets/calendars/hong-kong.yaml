@@ -1,0 +1,74 @@
+fete: 1
+id: hk.hkex
+name: Hong Kong Stock Exchange
+aliases: [HKEX, XHKG]
+time_zone: Asia/Hong_Kong
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - through: 2011-03-06
+      spans:
+        - { kind: regular, start: "10:00", end: "12:30" }
+        - { kind: regular, start: "14:30", end: "16:00" }
+    - from: 2011-03-07
+      through: 2012-03-04
+      spans:
+        - { kind: regular, start: "09:30", end: "12:00" }
+        - { kind: regular, start: "13:30", end: "16:00" }
+    - from: 2012-03-05
+      spans:
+        - { kind: regular, start: "09:30", end: "12:00" }
+        - { kind: regular, start: "13:00", end: "16:00" }
+  until-1230:
+    - through: 2011-03-06
+      spans: [{ kind: regular, start: "10:00", end: "12:30" }]
+    - from: 2011-03-07
+      spans: [{ kind: regular, start: "09:30", end: "12:00" }]
+  until-1200:
+    - through: 2011-03-06
+      spans: [{ kind: regular, start: "10:00", end: "12:00" }]
+    - from: 2011-03-07
+      spans: [{ kind: regular, start: "09:30", end: "12:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: spring-festival,          date: { dates: [2000-02-04, 2000-02-07, 2001-01-24, 2001-01-25, 2001-01-26, 2002-02-12, 2002-02-13, 2002-02-14, 2003-01-31, 2003-02-03, 2004-01-22, 2004-01-23, 2005-02-09, 2005-02-10, 2005-02-11, 2006-01-30, 2006-01-31, 2007-02-19, 2007-02-20, 2008-02-07, 2008-02-08, 2009-01-26, 2009-01-27, 2009-01-28, 2010-02-15, 2010-02-16, 2011-02-03, 2011-02-04, 2012-01-23, 2012-01-24, 2012-01-25, 2013-02-11, 2013-02-12, 2013-02-13, 2014-01-31, 2014-02-03, 2015-02-19, 2015-02-20, 2016-02-08, 2016-02-09, 2016-02-10, 2017-01-30, 2017-01-31, 2018-02-16, 2018-02-19, 2019-02-05, 2019-02-06, 2019-02-07, 2020-01-27, 2020-01-28, 2021-02-12, 2021-02-15, 2022-02-01, 2022-02-02, 2022-02-03, 2023-01-23, 2023-01-24, 2023-01-25, 2024-02-12, 2024-02-13, 2025-01-29, 2025-01-30, 2025-01-31, 2026-02-17, 2026-02-18, 2026-02-19, 2027-02-08, 2027-02-09] }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: closed }
+  - { id: tomb-sweeping,            date: { dates: [2000-04-04, 2001-04-05, 2002-04-05, 2004-04-05, 2005-04-05, 2006-04-05, 2007-04-05, 2008-04-04, 2010-04-05, 2011-04-05, 2012-04-04, 2013-04-04, 2015-04-06, 2016-04-04, 2017-04-04, 2018-04-05, 2019-04-05, 2021-04-05, 2022-04-05, 2023-04-05, 2024-04-04, 2025-04-04, 2026-04-06, 2027-04-05] }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: buddha-shakyamuni,        date: { dates: [2000-05-11, 2001-04-30, 2002-05-20, 2003-05-08, 2004-05-26, 2005-05-16, 2006-05-05, 2007-05-24, 2008-05-12, 2010-05-21, 2011-05-10, 2013-05-17, 2014-05-06, 2015-05-25, 2017-05-03, 2018-05-22, 2019-05-13, 2020-04-30, 2021-05-19, 2022-05-09, 2023-05-26, 2024-05-15, 2025-05-05, 2026-05-25, 2027-05-13] }, effect: closed }
+  - { id: dragon-boat-festival,     date: { dates: [2000-06-06, 2001-06-25, 2003-06-04, 2004-06-22, 2006-05-31, 2007-06-19, 2008-06-09, 2009-05-28, 2010-06-16, 2011-06-06, 2013-06-12, 2014-06-02, 2016-06-09, 2017-05-30, 2018-06-18, 2019-06-07, 2020-06-25, 2021-06-14, 2022-06-03, 2023-06-22, 2024-06-10, 2026-06-19, 2027-06-09] }, effect: closed }
+  - { id: hong-kong-special-region-establishment, date: { month: 7, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: mid-autumn-festival,      date: { dates: [2000-09-13, 2001-10-02, 2003-09-12, 2004-09-29, 2005-09-19, 2007-09-26, 2008-09-15, 2010-09-23, 2011-09-13, 2012-10-01, 2013-09-20, 2014-09-09, 2015-09-28, 2016-09-16, 2017-10-05, 2018-09-25, 2020-10-02, 2021-09-22, 2022-09-12, 2024-09-18, 2025-10-07, 2027-09-16] }, effect: closed }
+  - { id: national,                 date: { month: 10, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: double-ninth-festival,    date: { dates: [2000-10-06, 2001-10-25, 2002-10-14, 2004-10-22, 2005-10-11, 2006-10-30, 2007-10-19, 2008-10-07, 2009-10-26, 2011-10-05, 2012-10-23, 2013-10-14, 2014-10-02, 2015-10-21, 2016-10-10, 2018-10-17, 2019-10-07, 2020-10-26, 2021-10-14, 2022-10-04, 2023-10-23, 2024-10-11, 2025-10-29, 2026-10-19, 2027-10-08] }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, observe: { sun: 2 }, effect: closed }
+  - { id: boxing,                   date: { month: 12, day: 26 }, observe: { sun: 1 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, when: { from: 2009-12-01, through: 2011-03-06 }, effect: { hours: until-1230 } }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, when: { from: 2009-12-01, through: 2011-03-06 }, effect: { hours: until-1230 } }
+  - { id: lunar-new-year-eve,       date: { dates: [2011-02-02] }, effect: { hours: until-1230 } }
+  - { id: christmas-eve-2,          date: { month: 12, day: 24 }, when: { from: 2011-03-07 }, effect: { hours: until-1200 } }
+  - { id: new-year-eve-2,           date: { month: 12, day: 31 }, when: { from: 2011-03-07 }, effect: { hours: until-1200 } }
+  - { id: lunar-new-year-eve-2,     date: { dates: [2014-01-30, 2015-02-18, 2017-01-27, 2018-02-15, 2019-02-04, 2020-01-24, 2021-02-11, 2022-01-31, 2024-02-09, 2025-01-28, 2026-02-16, 2027-02-05] }, effect: { hours: until-1200 } }
+
+exceptions:
+  - { date: [2001-07-06, 2001-07-25], effect: closed }
+  - { date: [2001-12-24, 2001-12-31, 2002-12-24, 2002-12-31, 2003-12-24, 2003-12-31, 2004-12-24, 2004-12-31, 2007-12-24, 2007-12-31, 2008-12-24, 2008-12-31], effect: { hours: until-1230 } }
+  - { date: [2008-08-06, 2008-08-22], effect: closed }
+  - { date: 2010-04-06, effect: closed }
+  - { date: 2011-09-29, effect: closed }
+  - { date: 2012-10-02, effect: closed }
+  - { date: 2013-08-14, effect: closed }
+  - { date: [2015-04-07, 2015-09-03], effect: closed }
+  - { date: [2016-08-02, 2016-10-21], effect: closed }
+  - { date: 2017-08-23, effect: closed }
+  - { date: 2020-10-13, effect: closed }
+  - { date: [2021-04-06, 2021-10-13], effect: closed }
+  - { date: [2023-07-17, 2023-09-01, 2023-09-08], effect: closed }
+  - { date: 2024-09-06, effect: closed }
+  - { date: 2026-04-07, effect: closed }

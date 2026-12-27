@@ -1,0 +1,42 @@
+fete: 1
+id: gr.athex
+name: Athens Stock Exchange
+aliases: [ASEX]
+time_zone: Europe/Athens
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - through: 2008-09-28
+      spans: [{ kind: regular, start: "10:00", end: "17:00" }]
+    - from: 2008-09-29
+      spans: [{ kind: regular, start: "10:00", end: "17:20" }]
+
+rules:
+  - { id: new-year,                date: { month: 1, day: 1 }, effect: closed }
+  - { id: epiphany,                date: { month: 1, day: 6 }, effect: closed }
+  - { id: easter-monday,           date: { easter: orthodox, days: 1 }, effect: closed }
+  - { id: independence,            date: { month: 3, day: 25 }, effect: closed }
+  - { id: good-friday,             date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday-2,         date: { easter: western, days: 1 }, effect: closed }
+  - { id: good-friday-2,           date: { easter: orthodox, days: -2 }, effect: closed }
+  - { id: ash-monday,              date: { easter: orthodox, days: -48 }, effect: closed }
+  - { id: labour,                  date: { month: 5, day: 1 }, effect: closed }
+  - { id: whit-monday,             date: { easter: orthodox, days: 50 }, effect: closed }
+  - { id: assumption,              date: { month: 8, day: 15 }, effect: closed }
+  - { id: ochi,                    date: { month: 10, day: 28 }, effect: closed }
+  - { id: christmas-eve,           date: { month: 12, day: 24 }, when: { from: 2009-01-01 }, effect: closed }
+  - { id: christmas,               date: { month: 12, day: 25 }, effect: closed }
+  - { id: second-day-of-christmas, date: { month: 12, day: 26 }, effect: closed }
+
+exceptions:
+  - { date: 2002-05-07, effect: closed }
+  - { date: 2004-08-13, effect: closed }
+  - { date: [2008-03-04, 2008-03-05], effect: closed }
+  - { date: 2013-05-07, effect: closed }
+  - { date: 2014-12-31, effect: closed }
+  - { date: [2015-06-29, 2015-06-30, 2015-07-01, 2015-07-02, 2015-07-03, 2015-07-06, 2015-07-07, 2015-07-08, 2015-07-09, 2015-07-10, 2015-07-13, 2015-07-14, 2015-07-15, 2015-07-16, 2015-07-17, 2015-07-20, 2015-07-21, 2015-07-22, 2015-07-23, 2015-07-24, 2015-07-27, 2015-07-28, 2015-07-29, 2015-07-30, 2015-07-31], effect: closed }
+  - { date: 2016-05-03, effect: closed }

@@ -1,0 +1,12 @@
+fete: 1
+extends: cn.sse
+id: cn.cffex.bonds
+name: China Financial Futures Exchange, government bond futures
+aliases: [CFFEX_Bond, CFFEX_TS, CFFEX_TF, CFFEX_T, CFFEX_TL]
+covers: { from: 2013-09-06, through: 2027-12-31 }
+
+hours:
+  default:
+    - spans:
+        - { kind: regular, start: "09:30", end: "11:30" }
+        - { kind: regular, start: "13:00", end: "15:15" }

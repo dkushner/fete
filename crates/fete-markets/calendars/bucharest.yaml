@@ -1,0 +1,28 @@
+fete: 1
+id: ro.bvb
+name: Bucharest Stock Exchange
+aliases: [XBSE]
+time_zone: Europe/Bucharest
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "10:00", end: "17:45" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: day-after-new-year,       date: { month: 1, day: 2 }, effect: closed }
+  - { id: romanian-principalities-unification, date: { month: 1, day: 24 }, effect: closed }
+  - { id: good-friday,              date: { easter: orthodox, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: orthodox, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: descent-of-the-holy-spirit, date: { easter: orthodox, days: 50 }, effect: closed }
+  - { id: children,                 date: { month: 6, day: 1 }, effect: closed }
+  - { id: st-mary,                  date: { month: 8, day: 15 }, effect: closed }
+  - { id: st-andrew,                date: { month: 11, day: 30 }, effect: closed }
+  - { id: national,                 date: { month: 12, day: 1 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: second-day-of-christmas,  date: { month: 12, day: 26 }, effect: closed }

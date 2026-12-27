@@ -1,0 +1,36 @@
+fete: 1
+id: us.cme.bonds
+name: CME interest rates
+aliases: [CME_Rate, CBOT_Rate, CME_InterestRate, CBOT_InterestRate, CME_Bond, CBOT_Bond]
+time_zone: America/Chicago
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "16:00" }]
+  until-1200:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:00" }]
+  until-1215:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "12:15" }]
+  until-1000:
+    - spans: [{ kind: regular, opens: day_before, start: "17:00", end: "10:00" }]
+
+rules:
+  - { id: new-year,              date: { month: 1, day: 1 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,           date: { easter: western, days: -2 }, when: { except_years: [2007, 2010, 2012, 2015, 2021, 2023, 2026] }, effect: closed }
+  - { id: christmas,             date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: martin-luther-king-jr, date: { month: 1, weekday: mon, nth: 3 }, effect: { hours: until-1200 } }
+  - { id: presidents,            date: { month: 2, weekday: mon, nth: 3 }, effect: { hours: until-1200 } }
+  - { id: memorial,              date: { month: 5, weekday: mon, nth: -1 }, effect: { hours: until-1200 } }
+  - { id: independence,          date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: { hours: until-1200 } }
+  - { id: labor,                 date: { month: 9, weekday: mon, nth: 1 }, effect: { hours: until-1200 } }
+  - { id: thanksgiving,          date: { month: 11, weekday: thu, nth: 4 }, effect: { hours: until-1200 } }
+  - { id: black-friday,          date: { rule: thanksgiving, days: 1 }, effect: { hours: until-1215 } }
+  - { id: christmas-eve,         date: { month: 12, day: 24 }, when: { weekdays: [mon, tue, wed, thu] }, effect: { hours: until-1215 } }
+
+exceptions:
+  - { date: [2004-06-11, 2007-01-02, 2018-12-05, 2025-01-09], name: National Days of Mourning, effect: closed }
+  - { date: [2007-04-06, 2010-04-02, 2012-04-06, 2015-04-03, 2021-04-02, 2023-04-07, 2026-04-03], effect: { hours: until-1000 } }

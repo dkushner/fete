@@ -1,0 +1,32 @@
+fete: 1
+id: rs.belex
+name: Belgrade Stock Exchange
+aliases: [XBEL]
+time_zone: Europe/Belgrade
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "09:30", end: "14:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sun: 2 }, effect: closed }
+  - { id: new-year-2,               date: { month: 1, day: 2 }, observe: { sun: 1 }, effect: closed }
+  - { id: christmas,                date: { month: 1, day: 7 }, effect: closed }
+  - { id: statehood-day-of-serbia,  date: { month: 2, day: 15 }, observe: { sun: 2 }, effect: closed }
+  - { id: statehood-day-of-serbia-2, date: { month: 2, day: 16 }, observe: { sun: 1 }, effect: closed }
+  - { id: good-friday,              date: { easter: orthodox, days: -2 }, effect: closed }
+  - { id: easter-monday,            date: { easter: orthodox, days: 1 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, observe: { sun: 2 }, effect: closed }
+  - { id: labour-day,               date: { month: 5, day: 2 }, observe: { sun: 1 }, effect: closed }
+  - { id: armistice,                date: { month: 11, day: 11 }, observe: { sun: 1 }, effect: closed }
+
+exceptions:
+  - { date: [2021-01-08, 2021-12-31], effect: closed }
+  - { date: 2022-12-30, effect: closed }
+  - { date: [2023-01-04, 2023-01-05, 2023-01-06, 2023-12-29], effect: closed }
+  - { date: [2024-01-08, 2024-12-31], effect: closed }
+  - { date: [2025-01-03, 2025-01-06, 2025-11-10, 2025-12-31], effect: closed }

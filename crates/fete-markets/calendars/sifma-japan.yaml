@@ -1,0 +1,65 @@
+fete: 1
+id: jp.sifma
+name: SIFMA Japan bond market
+aliases: [SIFMAJP, SIFMA_JP, Capital_Markets_JP, Financial_Markets_JP, Bond_Markets_JP]
+time_zone: Asia/Tokyo
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:30", end: "18:30" }]
+  early:
+    - spans: [{ kind: regular, start: "08:30", end: "15:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, observe: { sat: 2, sun: 1 }, effect: closed }
+  - { id: bank,                     date: { month: 1, day: 2 }, when: { weekdays: [tue, wed, thu, fri] }, effect: closed }
+  - { id: bank-2,                   date: { month: 1, day: 3 }, when: { weekdays: [tue, wed, thu, fri] }, effect: closed }
+  - { id: coming-of-age,            date: { month: 1, weekday: mon, nth: 2 }, effect: closed }
+  - { id: martin-luther-king-jr,    date: { month: 1, weekday: mon, nth: 3 }, effect: closed }
+  - { id: national-foundation,      date: { month: 2, day: 11 }, observe: { sun: 1 }, effect: closed }
+  - { id: presidents,               date: { month: 2, weekday: mon, nth: 3 }, effect: closed }
+  - { id: the-emperor-birthday,     date: { month: 2, day: 23 }, observe: { sun: 1 }, when: { from: 2020-01-01 }, effect: closed }
+  - { id: vernal-equinox,           date: { dates: [2000-03-20, 2001-03-20, 2002-03-21, 2003-03-21, 2005-03-21, 2006-03-21, 2007-03-21, 2008-03-20, 2009-03-20, 2010-03-22, 2011-03-21, 2012-03-20, 2013-03-20, 2014-03-21, 2016-03-21, 2017-03-20, 2018-03-21, 2019-03-21, 2020-03-20, 2022-03-21, 2023-03-21, 2024-03-20, 2025-03-20, 2026-03-20, 2027-03-22] }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: showa,                    date: { month: 4, day: 29 }, observe: { sun: 1 }, effect: closed }
+  - { id: constitution-memorial,    date: { month: 5, day: 3 }, observe: { sun: 1 }, effect: closed }
+  - { id: greenery,                 date: { month: 5, day: 4 }, observe: { sun: 1 }, effect: closed }
+  - { id: children,                 date: { month: 5, day: 5 }, observe: { sun: 1 }, effect: closed }
+  - { id: golden-week-bonus,        date: { month: 5, day: 6 }, when: { from: 2007-01-01, weekdays: [tue, wed] }, effect: closed }
+  - { id: memorial,                 date: { month: 5, weekday: mon, nth: -1 }, effect: closed }
+  - { id: juneteenth,               date: { month: 6, day: 19 }, observe: { sat: -1, sun: 1 }, when: { from: 2022-06-19 }, effect: closed }
+  - { id: independence,             date: { month: 7, day: 4 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: marine,                   date: { month: 7, weekday: mon, nth: 3 }, when: { from: 2003-01-01, through: 2019-12-31 }, effect: closed }
+  - { id: marine-2,                 date: { dates: [2020-07-23, 2021-07-22] }, effect: closed }
+  - { id: marine-3,                 date: { month: 7, weekday: mon, nth: 3 }, when: { from: 2022-01-01 }, effect: closed }
+  - { id: mountain,                 date: { month: 8, day: 11 }, observe: { sun: 1 }, when: { from: 2016-01-01, through: 2019-12-31 }, effect: closed }
+  - { id: mountain-2,               date: { dates: [2020-08-10, 2021-08-09] }, effect: closed }
+  - { id: mountain-3,               date: { month: 8, day: 11 }, observe: { sun: 1 }, when: { from: 2022-01-01 }, effect: closed }
+  - { id: labor,                    date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: respect-for-the-aged,     date: { month: 9, weekday: mon, nth: 3 }, when: { from: 2003-01-01 }, effect: closed }
+  - { id: autumnal-equinox,         date: { dates: [2001-09-24, 2002-09-23, 2003-09-23, 2004-09-23, 2005-09-23, 2007-09-24, 2008-09-23, 2009-09-23, 2010-09-23, 2011-09-23, 2013-09-23, 2014-09-23, 2015-09-23, 2016-09-22, 2018-09-24, 2019-09-23, 2020-09-22, 2021-09-23, 2022-09-23, 2024-09-23, 2025-09-23, 2026-09-23, 2027-09-23] }, effect: closed }
+  - { id: sports,                   date: { month: 10, weekday: mon, nth: 2 }, when: { from: 2022-01-01 }, effect: closed }
+  - { id: sports-2,                 date: { dates: [2020-07-24, 2021-07-23] }, effect: closed }
+  - { id: health-and-sports,        date: { month: 10, weekday: mon, nth: 2 }, when: { through: 2019-12-31 }, effect: closed }
+  - { id: culture,                  date: { month: 11, day: 3 }, observe: { sun: 1 }, effect: closed }
+  - { id: veterans,                 date: { month: 11, day: 11 }, observe: { sun: 1 }, effect: closed }
+  - { id: labor-thanksgiving,       date: { month: 11, day: 23 }, observe: { sun: 1 }, effect: closed }
+  - { id: thanksgiving,             date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: emperor-akahito-birthday, date: { month: 12, day: 23 }, observe: { sun: 1 }, when: { through: 2018-12-31 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, observe: { sat: -1, sun: 1 }, effect: closed }
+  - { id: easter-monday,            date: { easter: western, days: 1 }, effect: { hours: early } }
+  - { id: may-day,                  date: { month: 5, weekday: mon, nth: 1 }, when: { except_years: [2020] }, effect: { hours: early } }
+  - { id: summer,                   date: { month: 8, weekday: mon, nth: -1 }, effect: { hours: early } }
+  - { id: weekend-christmas,        date: { month: 12, day: 27 }, when: { weekdays: [mon, tue] }, effect: { hours: early } }
+  - { id: boxing,                   date: { month: 12, day: 26 }, observe: { sat: 2, sun: 2 }, effect: { hours: early } }
+
+exceptions:
+  - { date: 2009-09-22, effect: closed }
+  - { date: 2015-09-22, effect: closed }
+  - { date: 2022-06-02, name: Spring Bank, effect: closed }
+  - { date: 2022-06-03, name: Platinum Jubilee, effect: closed }
+  - { date: 2026-09-22, effect: closed }

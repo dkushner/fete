@@ -1,0 +1,13 @@
+fete: 1
+id: always-open
+name: Always open
+aliases: ["24/7"]
+time_zone: UTC
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri, sat, sun]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "00:00", end: "24:00" }]

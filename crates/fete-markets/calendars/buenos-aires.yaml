@@ -1,0 +1,58 @@
+fete: 1
+id: ar.byma
+name: Buenos Aires Stock Exchange
+aliases: [XBUE]
+time_zone: America/Argentina/Buenos_Aires
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "11:00", end: "17:00" }]
+  early:
+    - spans: [{ kind: regular, start: "11:00", end: "13:00" }]
+
+rules:
+  - { id: new-year,                 date: { month: 1, day: 1 }, effect: closed }
+  - { id: carnival-monday,          date: { easter: western, days: -48 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: carnival-tuesday,         date: { easter: western, days: -47 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: truth-and-justice-memorial, date: { month: 3, day: 24 }, when: { from: 2005-01-01 }, effect: closed }
+  - { id: before-malvinas,          date: { month: 4, weekday: tue, nth: 1 }, effect: none }
+  - { id: malvinas,                 date: { rule: before-malvinas, days: -1 }, when: { through: 2005-01-01 }, effect: closed }
+  - { id: malvinas-2,               date: { month: 4, day: 2 }, when: { from: 2005-01-01 }, effect: closed }
+  - { id: maundy-thursday,          date: { easter: western, days: -3 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: labour,                   date: { month: 5, day: 1 }, effect: closed }
+  - { id: may-day-revolution,       date: { month: 5, day: 25 }, effect: closed }
+  - { id: martin-miguel-de-guemes,  date: { month: 6, day: 17 }, when: { from: 2016-01-01 }, effect: closed }
+  - { id: national-flag,            date: { month: 6, weekday: mon, nth: 3 }, when: { through: 2011-01-01 }, effect: closed }
+  - { id: national-flag-2,          date: { month: 6, day: 20 }, when: { from: 2011-01-01 }, effect: closed }
+  - { id: independence,             date: { month: 7, day: 9 }, effect: closed }
+  - { id: san-martin,               date: { month: 8, weekday: mon, nth: 3 }, when: { except_years: [2011] }, effect: closed }
+  - { id: anchor-day-of-respect-for-cultural-diversity, date: { month: 10, weekday: sat, nth: 2 }, effect: none }
+  - { id: day-of-respect-for-cultural-diversity, date: { rule: anchor-day-of-respect-for-cultural-diversity, days: 2 }, when: { except_years: [2012] }, effect: closed }
+  - { id: bank,                     date: { month: 11, day: 6 }, when: { through: 2018-01-01 }, effect: closed }
+  - { id: day-of-national-sovereignty, date: { month: 11, weekday: mon, nth: 4 }, when: { from: 2010-01-01, through: 2015-01-01 }, effect: closed }
+  - { id: anchor-day-of-national-sovereignty-2, date: { month: 11, weekday: sat, nth: 3 }, effect: none }
+  - { id: day-of-national-sovereignty-2, date: { rule: anchor-day-of-national-sovereignty-2, days: 2 }, when: { from: 2017-01-01 }, effect: closed }
+  - { id: immaculate-conception,    date: { month: 12, day: 8 }, effect: closed }
+  - { id: christmas,                date: { month: 12, day: 25 }, effect: closed }
+  - { id: christmas-eve,            date: { month: 12, day: 24 }, when: { through: 2017-12-31 }, effect: { hours: early } }
+  - { id: christmas-eve-2,          date: { month: 12, day: 24 }, when: { from: 2018-01-01, weekdays: [tue, wed, thu, fri] }, effect: { hours: early } }
+  - { id: new-year-eve,             date: { month: 12, day: 31 }, when: { through: 2017-12-31 }, effect: { hours: early } }
+  - { id: new-year-eve-2,           date: { month: 12, day: 31 }, when: { from: 2018-01-01, weekdays: [tue, wed, thu, fri] }, effect: { hours: early } }
+
+exceptions:
+  - { date: [2002-01-07, 2002-01-08, 2002-01-09, 2002-01-10, 2002-01-11, 2002-01-14, 2002-01-15, 2002-01-16, 2002-04-22, 2002-04-23, 2002-04-24, 2002-04-25, 2002-04-26], effect: closed }
+  - { date: 2009-07-10, effect: closed }
+  - { date: [2010-05-24, 2010-10-27], effect: closed }
+  - { date: [2011-03-25, 2011-08-22, 2011-12-09], effect: closed }
+  - { date: [2012-01-02, 2012-02-27, 2012-04-30, 2012-09-24, 2012-10-08], effect: closed }
+  - { date: [2013-01-31, 2013-02-20, 2013-04-01, 2013-06-21], effect: closed }
+  - { date: [2014-05-02, 2014-12-26], effect: closed }
+  - { date: [2015-03-23, 2015-11-27, 2015-12-07], effect: closed }
+  - { date: [2016-07-08, 2016-11-28, 2016-12-09], effect: closed }
+  - { date: [2018-04-30, 2018-11-30, 2018-12-24, 2018-12-31], effect: closed }
+  - { date: 2019-07-08, effect: closed }

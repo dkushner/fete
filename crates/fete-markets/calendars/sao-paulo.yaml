@@ -1,0 +1,76 @@
+fete: 1
+id: br.b3
+name: B3
+aliases: [BMF, B3, BVMF]
+time_zone: America/Sao_Paulo
+covers: { from: 2000-01-01, through: 2027-12-31 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - { through: 2019-11-03, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2019-11-04, through: 2020-03-08, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2020-03-09, through: 2020-11-01, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2020-11-02, through: 2021-03-14, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2021-03-15, through: 2021-11-07, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2021-11-08, through: 2022-03-13, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2022-03-14, through: 2022-11-06, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2022-11-07, through: 2023-03-12, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2023-03-13, through: 2023-11-05, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2023-11-06, through: 2024-03-10, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2024-03-11, through: 2024-11-03, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2024-11-04, through: 2025-03-09, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2025-03-10, through: 2025-11-02, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2025-11-03, through: 2026-03-08, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2026-03-09, through: 2026-11-01, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2026-11-02, through: 2027-03-14, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+    - { from: 2027-03-15, through: 2027-11-07, spans: [{ kind: regular, start: "10:00", end: "17:00" }] }
+    - { from: 2027-11-08, spans: [{ kind: regular, start: "10:00", end: "18:00" }] }
+  late:
+    - { through: 2019-11-03, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2019-11-04, through: 2020-03-08, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2020-03-09, through: 2020-11-01, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2020-11-02, through: 2021-03-14, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2021-03-15, through: 2021-11-07, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2021-11-08, through: 2022-03-13, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2022-03-14, through: 2022-11-06, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2022-11-07, through: 2023-03-12, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2023-03-13, through: 2023-11-05, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2023-11-06, through: 2024-03-10, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2024-03-11, through: 2024-11-03, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2024-11-04, through: 2025-03-09, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2025-03-10, through: 2025-11-02, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2025-11-03, through: 2026-03-08, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2026-03-09, through: 2026-11-01, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2026-11-02, through: 2027-03-14, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+    - { from: 2027-03-15, through: 2027-11-07, spans: [{ kind: regular, start: "13:00", end: "17:00" }] }
+    - { from: 2027-11-08, spans: [{ kind: regular, start: "13:00", end: "18:00" }] }
+
+rules:
+  - { id: dia-da-confraternizacao-universal, date: { month: 1, day: 1 }, effect: closed }
+  - { id: aniversario-de-sao-paulo, date: { month: 1, day: 25 }, when: { through: 2021-12-31 }, effect: closed }
+  - { id: carnaval-segunda,         date: { easter: western, days: -48 }, effect: closed }
+  - { id: carnaval-terca,           date: { easter: western, days: -47 }, effect: closed }
+  - { id: good-friday,              date: { easter: western, days: -2 }, effect: closed }
+  - { id: corpus-christi,           date: { easter: western, days: 60 }, effect: closed }
+  - { id: tiradentes,               date: { month: 4, day: 21 }, effect: closed }
+  - { id: dia-trabalho,             date: { month: 5, day: 1 }, effect: closed }
+  - { id: constitucionalista,       date: { month: 7, day: 9 }, when: { through: 2019-12-31 }, effect: closed }
+  - { id: independencia,            date: { month: 9, day: 7 }, effect: closed }
+  - { id: nossa-senhora-de-aparecida, date: { month: 10, day: 12 }, effect: closed }
+  - { id: dia-dos-finados,          date: { month: 11, day: 2 }, effect: closed }
+  - { id: proclamacao-da-republica, date: { month: 11, day: 15 }, effect: closed }
+  - { id: dia-da-consciencia-negra, date: { month: 11, day: 20 }, when: { from: 2004-01-01, through: 2019-12-31 }, effect: closed }
+  - { id: dia-da-consciencia-negra-2, date: { month: 11, day: 20 }, when: { from: 2023-12-22 }, effect: closed }
+  - { id: vespera-natal,            date: { month: 12, day: 24 }, effect: closed }
+  - { id: natal,                    date: { month: 12, day: 25 }, effect: closed }
+  - { id: ano-novo,                 date: { month: 12, day: 31 }, effect: closed }
+  - { id: ano-novo-sabado,          date: { month: 12, day: 30 }, when: { weekdays: [fri] }, effect: closed }
+  - { id: ano-novo-domingo,         date: { month: 12, day: 29 }, when: { weekdays: [fri] }, effect: closed }
+  - { id: quarta-cinzas,            date: { easter: western, days: -46 }, effect: { hours: late } }
+
+exceptions:
+  - { date: 2014-06-12, name: Copa Do Mundo, effect: closed }
+  - { date: 2021-07-09, name: Constitucionalista, effect: closed }

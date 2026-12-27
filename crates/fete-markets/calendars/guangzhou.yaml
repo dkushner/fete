@@ -1,0 +1,6 @@
+fete: 1
+extends: cn.shfe
+id: cn.gfex
+name: Guangzhou Futures Exchange
+aliases: [GFEX, GFEX_SI, GFEX_LC, GFEX_PS, GFEX_PT]
+covers: { from: 2022-12-22, through: 2027-12-31 }

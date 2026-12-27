@@ -1,0 +1,9 @@
+fete: 1
+extends: de.eurex
+id: de.eex
+name: European Energy Exchange
+aliases: [XEEE]
+
+hours:
+  default:
+    - spans: [{ kind: regular, start: "08:00", end: "18:00" }]
