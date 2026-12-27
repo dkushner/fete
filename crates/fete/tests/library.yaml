@@ -1,0 +1,23 @@
+fete: 1
+id: example.library
+name: Riverside Library
+time_zone: America/Chicago
+covers: { from: 2025-01-01 }
+main_spans: [open]
+week:
+  - open: [tue, wed, thu, fri, sat]
+hours:
+  default:
+    - spans: [{ kind: open, start: "10:00", end: "18:00" }]
+  late:
+    - spans: [{ kind: open, start: "10:00", end: "21:00" }]
+  short:
+    - spans: [{ kind: open, start: "10:00", end: "14:00" }]
+rules:
+  - { id: late-thursday, date: { weekday: thu }, effect: { hours: late } }
+  - { id: saturday,      date: { weekday: sat }, effect: { hours: short } }
+  - { id: thanksgiving,  date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: christmas,     date: { month: 12, day: 25 }, effect: closed }
+exceptions:
+  - { date: 2026-06-07, name: Summer reading launch, effect: { open: short } }
+  - { date: 2026-03-10, name: Boiler failure, effect: { interrupt: { start: "12:00", end: "15:30" } } }

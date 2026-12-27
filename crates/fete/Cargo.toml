@@ -1,0 +1,22 @@
+[package]
+name = "fete"
+description = "Calendars of open days and hours, defined in Rust or YAML"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+yaml = ["dep:serde", "dep:yaml_serde", "jiff/serde"]
+
+[dependencies]
+jiff.workspace = true
+serde = { version = "1", features = ["derive"], optional = true }
+yaml_serde = { version = "0.10.7", optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

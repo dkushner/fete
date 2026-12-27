@@ -1,0 +1,17 @@
+[package]
+name = "fete-markets"
+description = "Exchange calendars for the fete crate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+fete = { workspace = true, features = ["yaml"] }
+
+[dev-dependencies]
+jiff.workspace = true
+
+[lints]
+workspace = true
