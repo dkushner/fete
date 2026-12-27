@@ -9,11 +9,11 @@ keeps a schedule. Calendars can be written directly in Rust or loaded from YAML.
 
 ## Install
 
-Fete is not on crates.io yet. Add it from GitHub, along with
+Add fete from crates.io, along with
 [jiff](https://docs.rs/jiff) for dates and times.
 
 ```sh
-cargo add fete --git https://github.com/dkushner/fete
+cargo add fete
 cargo add jiff
 ```
 
@@ -135,7 +135,7 @@ Turn on the `yaml` feature to keep a calendar in a file. Put quotes around
 times.
 
 ```sh
-cargo add fete --git https://github.com/dkushner/fete --features yaml
+cargo add fete --features yaml
 ```
 
 ```yaml
