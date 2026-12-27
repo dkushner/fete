@@ -1,0 +1,10 @@
+fete: 1
+extends: uk.england-and-wales
+id: uk.northern-ireland
+name: Northern Ireland bank holidays
+aliases: [GB-NIR]
+time_zone: Europe/Belfast
+
+rules:
+  - { id: st-patrick, name: St Patrick's Day, date: { month: 3, day: 17 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: boyne,      name: Battle of the Boyne, date: { month: 7, day: 12 }, observe: { sat: next_open, sun: next_open }, effect: closed }

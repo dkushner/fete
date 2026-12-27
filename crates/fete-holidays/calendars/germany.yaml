@@ -1,0 +1,25 @@
+fete: 1
+id: de.national
+name: Germany nationwide public holidays
+aliases: [DE]
+time_zone: Europe/Berlin
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "00:00", end: "24:00" }]
+
+rules:
+  - { id: new-year,      name: New Year's Day, date: { month: 1, day: 1 }, effect: closed }
+  - { id: good-friday,   name: Good Friday, date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday, name: Easter Monday, date: { easter: western, days: 1 }, effect: closed }
+  - { id: labour,        name: Labour Day, date: { month: 5, day: 1 }, effect: closed }
+  - { id: ascension,     name: Ascension Day, date: { easter: western, days: 39 }, effect: closed }
+  - { id: whit-monday,   name: Whit Monday, date: { easter: western, days: 50 }, effect: closed }
+  - { id: unity,         name: Day of German Unity, date: { month: 10, day: 3 }, effect: closed }
+  - { id: reformation,   name: Reformation Day, date: { dates: [2017-10-31] }, effect: closed }
+  - { id: christmas,     name: Christmas Day, date: { month: 12, day: 25 }, effect: closed }
+  - { id: boxing,        name: Second day of Christmas, date: { month: 12, day: 26 }, effect: closed }

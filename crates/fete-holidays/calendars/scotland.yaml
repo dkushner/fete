@@ -1,0 +1,14 @@
+fete: 1
+extends: uk.england-and-wales
+id: uk.scotland
+name: Scotland bank holidays
+aliases: [GB-SCT]
+remove: [new-year, easter-monday, summer]
+
+rules:
+  # 2 January comes first so that a Sunday New Year moves past it.
+  - { id: january-2, name: 2nd January, date: { month: 1, day: 2 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: new-year,  name: New Year's Day, date: { month: 1, day: 1 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: summer,    name: Summer bank holiday, date: { month: 8, weekday: mon, nth: 1 }, effect: closed }
+  - { id: st-andrew, name: St Andrew's Day, date: { month: 11, day: 30 }, observe: { sat: next_open, sun: next_open }, when: { from: 2007-01-01 }, effect: closed }
+  - { id: world-cup, name: World Cup bank holiday, date: { dates: [2026-06-15] }, effect: closed }

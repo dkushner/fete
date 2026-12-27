@@ -234,6 +234,27 @@ let hillside = Calendar::from_yaml_with(&std::fs::read_to_string("hillside.yaml"
 
 ## Ready-Made Calendars
 
+### Public Holidays
+
+The `fete-holidays` crate holds public holidays for Canada, France, Germany, Ireland, the United
+States and the parts of the United Kingdom. Extend one to start a business calendar.
+
+```rust,ignore
+let shop = fete_holidays::united_states()
+    .extend("corner-shop")
+    .time_zone("America/Chicago")
+    .week([Monday, Tuesday, Wednesday, Thursday, Friday, Saturday])
+    .hours("default", [Hours::new("open", time(9, 0, 0, 0), time(18, 0, 0, 0))])
+    .remove_rule("columbus")
+    .rule(Rule::new("day-after", On::relative("thanksgiving", 1), Effect::Closed))
+    .build()?;
+```
+
+Holidays that move off a weekend follow the new calendar's week. Independence Day 2026 is a
+Saturday, so an office closes on Friday but this shop closes on Saturday.
+
+### Markets
+
 The `fete-markets` crate holds more than 100 calendars for stock, futures and bond
 markets. Each one has a function, and `find` looks them up by id or by a common name such
 as a MIC.

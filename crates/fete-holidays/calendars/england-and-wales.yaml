@@ -1,0 +1,32 @@
+fete: 1
+id: uk.england-and-wales
+name: England and Wales bank holidays
+aliases: [GB-EAW]
+time_zone: Europe/London
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "00:00", end: "24:00" }]
+
+rules:
+  - { id: new-year,        name: New Year's Day, date: { month: 1, day: 1 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: good-friday,     name: Good Friday, date: { easter: western, days: -2 }, effect: closed }
+  - { id: easter-monday,   name: Easter Monday, date: { easter: western, days: 1 }, effect: closed }
+  - { id: early-may,       name: Early May bank holiday, date: { month: 5, weekday: mon, nth: 1 }, when: { except_years: [2020] }, effect: closed }
+  - { id: ve-day,          name: Early May bank holiday (VE Day), date: { dates: [2020-05-08] }, effect: closed }
+  - { id: spring,          name: Spring bank holiday, date: { month: 5, weekday: mon, nth: -1 }, when: { except_years: [2002, 2012, 2022] }, effect: closed }
+  - { id: spring-moved,    name: Spring bank holiday, date: { dates: [2002-06-04, 2012-06-04, 2022-06-02] }, effect: closed }
+  - { id: summer,          name: Summer bank holiday, date: { month: 8, weekday: mon, nth: -1 }, effect: closed }
+  # Boxing Day comes first so that a Sunday Christmas moves past it.
+  - { id: boxing,          name: Boxing Day, date: { month: 12, day: 26 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: christmas,       name: Christmas Day, date: { month: 12, day: 25 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: golden-jubilee,  name: Golden Jubilee bank holiday, date: { dates: [2002-06-03] }, effect: closed }
+  - { id: royal-wedding,   name: Royal wedding bank holiday, date: { dates: [2011-04-29] }, effect: closed }
+  - { id: diamond-jubilee, name: Diamond Jubilee bank holiday, date: { dates: [2012-06-05] }, effect: closed }
+  - { id: platinum-jubilee, name: Platinum Jubilee bank holiday, date: { dates: [2022-06-03] }, effect: closed }
+  - { id: state-funeral,   name: State Funeral of Queen Elizabeth II, date: { dates: [2022-09-19] }, effect: closed }
+  - { id: coronation,      name: Coronation of King Charles III, date: { dates: [2023-05-08] }, effect: closed }

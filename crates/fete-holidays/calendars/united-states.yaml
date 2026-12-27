@@ -1,0 +1,26 @@
+fete: 1
+id: us.federal
+name: United States federal holidays
+aliases: [US]
+time_zone: America/New_York
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "00:00", end: "24:00" }]
+
+rules:
+  - { id: new-year,     name: New Year's Day, date: { month: 1, day: 1 }, observe: { sat: previous_open, sun: next_open }, effect: closed }
+  - { id: mlk,          name: Birthday of Martin Luther King Jr., date: { month: 1, weekday: mon, nth: 3 }, effect: closed }
+  - { id: washington,   name: Washington's Birthday, date: { month: 2, weekday: mon, nth: 3 }, effect: closed }
+  - { id: memorial,     name: Memorial Day, date: { month: 5, weekday: mon, nth: -1 }, effect: closed }
+  - { id: juneteenth,   name: Juneteenth National Independence Day, date: { month: 6, day: 19 }, observe: { sat: previous_open, sun: next_open }, when: { from: 2021-06-19 }, effect: closed }
+  - { id: independence, name: Independence Day, date: { month: 7, day: 4 }, observe: { sat: previous_open, sun: next_open }, effect: closed }
+  - { id: labor,        name: Labor Day, date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: columbus,     name: Columbus Day, date: { month: 10, weekday: mon, nth: 2 }, effect: closed }
+  - { id: veterans,     name: Veterans Day, date: { month: 11, day: 11 }, observe: { sat: previous_open, sun: next_open }, effect: closed }
+  - { id: thanksgiving, name: Thanksgiving Day, date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+  - { id: christmas,    name: Christmas Day, date: { month: 12, day: 25 }, observe: { sat: previous_open, sun: next_open }, effect: closed }

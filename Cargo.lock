@@ -18,6 +18,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fete-holidays"
+version = "0.2.0"
+dependencies = [
+ "fete",
+ "jiff",
+]
+
+[[package]]
 name = "fete-markets"
 version = "0.2.0"
 dependencies = [
