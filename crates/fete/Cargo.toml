@@ -1,6 +1,7 @@
 [package]
 name = "fete"
 description = "Calendars of open days and hours, defined in Rust or YAML"
+readme = "../../README.md"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

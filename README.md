@@ -1,7 +1,179 @@
 # fete
 
-Calendars of open days and hours for Rust. A calendar can describe a stock
-exchange, a library or a clinic, and can be built in code or loaded from YAML.
+Fete answers questions about when something is open. You describe a weekly
+pattern, the hours, and the days that break the pattern. Fete then tells you
+which days are open, during which hours, and why.
 
-- [`fete`](crates/fete) is the library.
-- `fete-markets` holds ready-made exchange calendars. It has New York so far.
+It suits shops, schools, clinics, offices, exchanges and anything else that
+keeps a schedule. Calendars can be written in Rust or loaded from YAML.
+
+## Install
+
+Fete is not on crates.io yet. Add it from GitHub, along with
+[jiff](https://docs.rs/jiff) for dates and times.
+
+```sh
+cargo add fete --git https://github.com/dkushner/fete
+cargo add jiff
+```
+
+## Business hours
+
+This shop closes for lunch, keeps shorter hours on Saturday and takes two
+holidays. When Christmas falls on a Sunday, it closes on the next open day.
+
+```rust
+use fete::{Calendar, Effect, Hours, Move, On, Rule, ScheduleExt};
+use jiff::civil::{Weekday::*, date, time};
+
+let shop = Calendar::builder("corner-shop", "Europe/Dublin")
+    .week([Monday, Tuesday, Wednesday, Thursday, Friday, Saturday])
+    .hours("default", [
+        Hours::new("open", time(9, 0, 0, 0), time(13, 0, 0, 0)),
+        Hours::new("open", time(14, 0, 0, 0), time(18, 0, 0, 0)),
+    ])
+    .hours("short", [Hours::new("open", time(10, 0, 0, 0), time(14, 0, 0, 0))])
+    .rule(Rule::new("saturday", On::weekly(Saturday), Effect::hours("short")))
+    .rule(Rule::new("new-year", On::yearly(1, 1), Effect::Closed))
+    .rule(
+        Rule::new("christmas", On::yearly(12, 25), Effect::Closed)
+            .observe(Sunday, Move::NextOpen),
+    )
+    .build()
+    .unwrap();
+
+let lunchtime = date(2026, 6, 3).at(13, 30, 0, 0).in_tz("Europe/Dublin").unwrap();
+assert!(!shop.is_open_at(lunchtime.timestamp()).unwrap());
+
+let reopens = shop.next_open(lunchtime.timestamp()).unwrap();
+assert_eq!(reopens.time(), time(14, 0, 0, 0));
+
+assert_eq!(shop.next_open_day(date(2026, 12, 24)).unwrap(), date(2026, 12, 26));
+```
+
+## School hours
+
+A school year has a first and last day, early finishes and long breaks. Each
+kind of time gets its own name, and `main_spans` picks the ones that count as
+open. Here the after-school club is listed but does not count.
+
+```rust
+use fete::{Calendar, Effect, Hours, On, Rule, Schedule, ScheduleExt};
+use jiff::{ToSpan, civil::{Weekday::*, date, time}};
+
+let winter_break = date(2026, 12, 21).series(1.day()).take(12);
+
+let school = Calendar::builder("hillside-school", "America/Denver")
+    .covers(date(2026, 8, 24)..=date(2027, 6, 4))
+    .week([Monday, Tuesday, Wednesday, Thursday, Friday])
+    .main_spans(["lessons"])
+    .hours("default", [
+        Hours::new("lessons", time(8, 30, 0, 0), time(15, 0, 0, 0)),
+        Hours::new("club", time(15, 0, 0, 0), time(17, 0, 0, 0)),
+    ])
+    .hours("early-finish", [
+        Hours::new("lessons", time(8, 30, 0, 0), time(13, 0, 0, 0)),
+    ])
+    .rule(Rule::new("wednesday", On::weekly(Wednesday), Effect::hours("early-finish")))
+    .rule(Rule::new("labor-day", On::nth(1, Monday, 9), Effect::Closed))
+    .rule(Rule::new("thanksgiving", On::nth(4, Thursday, 11), Effect::Closed))
+    .rule(Rule::new("day-after", On::relative("thanksgiving", 1), Effect::Closed))
+    .except_named("Winter break", winter_break, Effect::Closed)
+    .except_named("Snow day", [date(2027, 1, 13)], Effect::Closed)
+    .build()
+    .unwrap();
+
+let snow_day = school.day(date(2027, 1, 13)).unwrap();
+assert!(!snow_day.is_open());
+assert_eq!(snow_day.reason(), Some("Snow day"));
+
+let december = school.open_days(date(2026, 12, 1)..date(2027, 1, 1)).unwrap();
+assert_eq!(december.count(), 14);
+
+assert!(school.day(date(2027, 7, 1)).is_err());
+```
+
+Dates outside `covers` return an error, so a missing school year never looks
+like a closed one.
+
+## Appointment slots
+
+`slots` cuts open time into equal lengths and skips everything else. A shorter
+slot at the end of the day is kept unless you ask for `whole_only`.
+
+```rust
+use fete::{Calendar, Effect, Hours, ScheduleExt};
+use jiff::{SignedDuration, civil::{Weekday::*, date, time}};
+
+let staff_meeting = Effect::interrupt(time(10, 0, 0, 0), time(11, 0, 0, 0));
+
+let clinic = Calendar::builder("clinic", "Asia/Tokyo")
+    .week([Monday, Tuesday, Thursday])
+    .hours("default", [Hours::new("open", time(9, 0, 0, 0), time(12, 30, 0, 0))])
+    .except_named("Staff meeting", [date(2026, 5, 12)], staff_meeting)
+    .build()
+    .unwrap();
+
+let week = date(2026, 5, 11)..=date(2026, 5, 15);
+let slots = clinic.slots(week, SignedDuration::from_mins(60)).unwrap().whole_only();
+
+let starts: Vec<String> = slots
+    .map(|slot| slot.start.strftime("%a %H:%M").to_string())
+    .collect();
+assert_eq!(starts, [
+    "Mon 09:00", "Mon 10:00", "Mon 11:00",
+    "Tue 09:00", "Tue 11:00",
+    "Thu 09:00", "Thu 10:00", "Thu 11:00",
+]);
+```
+
+## YAML
+
+Turn on the `yaml` feature to keep a calendar in a file. Put quotes around
+times.
+
+```sh
+cargo add fete --git https://github.com/dkushner/fete --features yaml
+```
+
+```yaml
+fete: 1
+id: example.library
+name: Riverside Library
+time_zone: America/Chicago
+
+week:
+  - open: [tue, wed, thu, fri, sat]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "10:00", end: "18:00" }]
+  late:
+    - spans: [{ kind: open, start: "10:00", end: "21:00" }]
+
+rules:
+  - { id: late-thursday, date: { weekday: thu }, effect: { hours: late } }
+  - { id: thanksgiving, date: { month: 11, weekday: thu, nth: 4 }, effect: closed }
+
+exceptions:
+  - { date: 2026-06-09, name: Roof repairs, effect: closed }
+  - { date: { from: 2026-08-03, through: 2026-08-07 }, name: Stocktake, effect: closed }
+```
+
+```rust,ignore
+let library = Calendar::from_yaml(&std::fs::read_to_string("library.yaml")?)?;
+```
+
+## How a day is decided
+
+1. The weekly pattern says whether the day is open.
+2. Rules apply in the order they were added. A day closed by a rule stays closed.
+3. Exceptions apply last and override rules.
+
+## Ready-made calendars
+
+The `fete-markets` crate holds stock exchange calendars. It has New York so far.
+
+## License
+
+MIT
