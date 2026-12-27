@@ -1,0 +1,27 @@
+fete: 1
+id: ie.national
+name: Ireland public holidays
+aliases: [IE]
+time_zone: Europe/Dublin
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "00:00", end: "24:00" }]
+
+rules:
+  - { id: new-year,      name: New Year's Day, date: { month: 1, day: 1 }, effect: closed }
+  # The first Monday in February, or 1 February when that is a Friday.
+  - { id: st-brigid,     name: St Brigid's Day, date: { month: 2, day: 1 }, observe: { tue: 6, wed: 5, thu: 4, sat: 2, sun: 1 }, when: { from: 2023-01-01 }, effect: closed }
+  - { id: st-patrick,    name: St Patrick's Day, date: { month: 3, day: 17 }, effect: closed }
+  - { id: remembrance,   name: Day of Remembrance and Recognition, date: { dates: [2022-03-18] }, effect: closed }
+  - { id: easter-monday, name: Easter Monday, date: { easter: western, days: 1 }, effect: closed }
+  - { id: may,           name: May Day, date: { month: 5, weekday: mon, nth: 1 }, effect: closed }
+  - { id: june,          name: June holiday, date: { month: 6, weekday: mon, nth: 1 }, effect: closed }
+  - { id: august,        name: August holiday, date: { month: 8, weekday: mon, nth: 1 }, effect: closed }
+  - { id: october,       name: October holiday, date: { month: 10, weekday: mon, nth: -1 }, effect: closed }
+  - { id: christmas,     name: Christmas Day, date: { month: 12, day: 25 }, effect: closed }
+  - { id: st-stephen,    name: St Stephen's Day, date: { month: 12, day: 26 }, effect: closed }

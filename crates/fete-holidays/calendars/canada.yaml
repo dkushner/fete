@@ -1,0 +1,26 @@
+fete: 1
+id: ca.federal
+name: Canada federal holidays
+aliases: [CA]
+time_zone: America/Toronto
+covers: { from: 2000-01-01 }
+
+week:
+  - open: [mon, tue, wed, thu, fri]
+
+hours:
+  default:
+    - spans: [{ kind: open, start: "00:00", end: "24:00" }]
+
+rules:
+  - { id: new-year,       name: New Year's Day, date: { month: 1, day: 1 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: good-friday,    name: Good Friday, date: { easter: western, days: -2 }, effect: closed }
+  - { id: victoria,       name: Victoria Day, date: { month: 5, day: 24 }, observe: { tue: -1, wed: -2, thu: -3, fri: -4, sat: -5, sun: -6 }, effect: closed }
+  - { id: canada,         name: Canada Day, date: { month: 7, day: 1 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: labour,         name: Labour Day, date: { month: 9, weekday: mon, nth: 1 }, effect: closed }
+  - { id: reconciliation, name: National Day for Truth and Reconciliation, date: { month: 9, day: 30 }, observe: { sat: next_open, sun: next_open }, when: { from: 2021-01-01 }, effect: closed }
+  - { id: thanksgiving,   name: Thanksgiving Day, date: { month: 10, weekday: mon, nth: 2 }, effect: closed }
+  - { id: remembrance,    name: Remembrance Day, date: { month: 11, day: 11 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  # Boxing Day comes first so that a Sunday Christmas moves past it.
+  - { id: boxing,         name: Boxing Day, date: { month: 12, day: 26 }, observe: { sat: next_open, sun: next_open }, effect: closed }
+  - { id: christmas,      name: Christmas Day, date: { month: 12, day: 25 }, observe: { sat: next_open, sun: next_open }, effect: closed }
