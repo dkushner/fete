@@ -4,7 +4,7 @@
 //! that break the pattern. The methods of [`ScheduleExt`] answer questions about
 //! it. Dates and times come from [`jiff`](https://docs.rs/jiff).
 //!
-//! # Getting started
+//! # Getting Started
 //!
 //! ```sh
 //! cargo add fete jiff
@@ -36,7 +36,7 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!
-//! # Asking questions
+//! # Asking Questions
 //!
 //! Bring [`ScheduleExt`] into scope to use these methods.
 //!
@@ -50,14 +50,14 @@
 //! | How does the open time divide into appointments? | [`slots`](ScheduleExt::slots) |
 //! | What are the hours of this day, and why? | [`Schedule::day`] |
 //!
-//! # Sets of hours
+//! # Sets of Hours
 //!
 //! Each call to [`Builder::hours`] adds a named set. Open days use the set named
 //! `default`, which every calendar needs. Any other set, such as `late` above, is
 //! only used on days when a rule or exception asks for it with [`Effect::hours`]
 //! or [`Effect::open`].
 //!
-//! # Kinds of time
+//! # Kinds of Time
 //!
 //! The first argument of [`Hours::new`] is the kind, a label of your choice. It
 //! tells apart the different parts of a day. Every kind counts as open unless
@@ -90,7 +90,7 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!
-//! # How a day is decided
+//! # How a Day Is Decided
 //!
 //! 1. The weekly pattern says whether the day is open.
 //! 2. Rules apply in the order they were added. A day closed by a rule stays
@@ -110,7 +110,7 @@
 //!   calendar that is always closed.
 //! - The slot length is zero or negative.
 //!
-//! # Extending a calendar
+//! # Extending a Calendar
 //!
 //! [`Calendar::extend`] starts a new calendar from an existing one. Two companion
 //! crates have calendars to start from.
