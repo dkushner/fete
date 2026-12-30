@@ -56,7 +56,7 @@ assert_eq!(repairs.reason(), Some("Pump repairs"));
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-# Top level
+# Top Level
 
 | Key | Meaning |
 | --- | --- |
